@@ -611,6 +611,7 @@ html body .portada .sub,html body .reflexion{max-width:74ch}
     <li><a href="https://investigium.github.io/ruta-investigacion-ia/#rubrica"><b data-n="7">7</b> Evaluación ↗</a></li>
     <li class="ap"><a href="https://investigium.github.io/ruta-investigacion-ia/#sistema">Archivos ↗</a></li>
     <li class="ap"><a href="https://investigium.github.io/ruta-investigacion-ia/#comentarios">Contacto ↗</a></li>
+    <li class="ap"><button type="button" class="ayuda-btn" id="abrirAyudaVoz" aria-haspopup="dialog" aria-controls="modalAyudaVoz" aria-expanded="false">Ayuda y voz</button></li>
   </ul>
 </div></nav>
 <script>(function(){function u(){const h=location.hash;const k=h==="#mapa"?"#mapa":h==="#cronograma"?"#cronograma":h==="#presupuesto"?"#presupuesto":"#que-es";document.querySelectorAll('nav.top ul a').forEach(a=>{if(a.getAttribute("href")===k)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")})}addEventListener("hashchange",u);u()})();</script>
@@ -1984,6 +1985,99 @@ try{
   },true);
 })();
 }catch(e){console.error("Capa de diseño: Aviso de campos vacíos",e)}
+</script>
+<style>
+.ayuda-btn{font:inherit;font-size:.86rem;font-weight:700;color:#1f4e79;background:#eef5fc;border:1px solid #9ab9d9;border-radius:999px;padding:6px 12px;cursor:pointer;white-space:nowrap}
+.ayuda-btn:hover,.ayuda-btn:focus-visible{background:#1f4e79;color:#fff;outline:3px solid #1f4e79;outline-offset:2px}
+.ayuda-modal[hidden]{display:none}
+.ayuda-modal{position:fixed;inset:0;z-index:90;background:rgba(15,23,34,.62);display:flex;align-items:center;justify-content:center;padding:16px}
+.ayuda-caja{background:#fff;color:#14202b;max-width:720px;width:100%;max-height:88vh;overflow:auto;border-radius:14px;padding:24px;box-shadow:0 20px 50px rgba(0,0,0,.28);border:2px solid #1f4e79}
+.ayuda-head{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #dde3ea;padding-bottom:12px;margin-bottom:14px}
+.ayuda-head h2{margin:0;font-size:1.35rem}
+.ayuda-voz{background:#f4f8fc;border:1px solid #c9d9ea;border-radius:10px;padding:14px;margin-bottom:16px}
+.ayuda-controles{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.ayuda-controles button,.ayuda-controles select{font:inherit;font-size:.92rem;font-weight:600;padding:8px 12px;border-radius:8px;border:1px solid #9ab9d9;background:#fff;color:#14202b;cursor:pointer}
+.ayuda-controles button.prim{background:#1f4e79;color:#fff;border-color:#1f4e79}
+.ayuda-controles button:focus-visible,.ayuda-controles select:focus-visible,.ayuda-caja .btn-cerrar:focus-visible{outline:3px solid #1f4e79;outline-offset:2px}
+.ayuda-estado{margin:10px 0 0;font-size:.9rem;font-weight:600;color:#1f4e79}
+.ayuda-manual h3{margin:16px 0 6px;font-size:1.05rem;color:#1f4e79}
+.ayuda-manual ul,.ayuda-manual ol{margin:6px 0 12px 20px;line-height:1.55}
+.ayuda-manual li{margin-bottom:4px}
+</style>
+<div class="ayuda-modal" id="modalAyudaVoz" hidden>
+  <div class="ayuda-caja" role="dialog" aria-modal="true" aria-labelledby="ayudaVozTit">
+    <div class="ayuda-head">
+      <h2 id="ayudaVozTit">Manual de ayuda e instructivo de voz (accesible)</h2>
+      <button type="button" class="btn btn-cerrar" id="cerrarAyudaVoz" aria-label="Cerrar manual de ayuda">Cerrar (Esc)</button>
+    </div>
+    <div class="ayuda-voz" role="region" aria-label="Controles de lectura por voz">
+      <p style="margin:0"><strong>Instructivo de voz para personas con discapacidad visual:</strong> puedes escuchar la guía de Matriz, Mapa, Cronograma y Presupuesto o leer la ficha activa. Compatible con NVDA, JAWS y VoiceOver.</p>
+      <div class="ayuda-controles">
+        <button type="button" class="prim" id="vozLeerTodo">▶ Escuchar instructivo completo</button>
+        <button type="button" id="vozLeerPantalla">🔊 Leer ficha o sección actual</button>
+        <button type="button" id="vozPausar">⏸ Pausar</button>
+        <button type="button" id="vozDetener">⏹ Detener</button>
+        <label for="vozVel" style="font-size:.88rem;font-weight:600">Velocidad:
+          <select id="vozVel"><option value="0.85">0.85× Lento</option><option value="1" selected>1.0× Normal</option><option value="1.25">1.25× Rápido</option><option value="1.5">1.5× Muy rápido</option></select>
+        </label>
+      </div>
+      <p class="ayuda-estado" id="vozEstado" role="status" aria-live="polite">Voz lista. Atajo de teclado: Alt + H para abrir o cerrar este manual.</p>
+    </div>
+    <div class="ayuda-manual" id="ayudaManualTexto">
+      <h3>1. Navegación por teclado y lector de pantalla</h3>
+      <ul>
+        <li><strong>Abrir o cerrar este manual:</strong> presiona <strong>Alt + H</strong> en cualquier momento, o selecciona <em>Ayuda y voz</em> en la barra superior.</li>
+        <li><strong>Moverse entre fichas y campos:</strong> usa <strong>Tab</strong> y <strong>Shift + Tab</strong>; activa botones con <strong>Enter</strong> o <strong>Espacio</strong>.</li>
+        <li><strong>Cerrar ventanas o índices:</strong> presiona <strong>Escape</strong>.</li>
+      </ul>
+      <h3>2. Secciones de esta herramienta</h3>
+      <ol>
+        <li><strong>Matriz de coherencia (Paso 2):</strong> fichas 2.0 a 2.8 para definir objeto, pregunta, objetivos, técnicas, población y análisis, con descarga en Word (.docx).</li>
+        <li><strong>Mapa del proyecto (Paso 4):</strong> flujograma accesible con Tab y Enter sobre cada componente para leer su texto y conexiones.</li>
+        <li><strong>Cronograma (Paso 5):</strong> actividades por objetivo específico, meses y descarga en Excel (.csv) y Word (.docx) con la fecha del día.</li>
+        <li><strong>Presupuesto MinCiencias (Paso 5):</strong> rubros financiables, contrapartidas, totales automáticos y descarga en Excel (.csv) y Word (.docx) con la fecha del día.</li>
+      </ol>
+      <h3>3. Guardado local</h3>
+      <ul>
+        <li>Tus avances se guardan automáticamente en este navegador. Usa <strong>Descargar respaldo (.json)</strong> para conservar una copia en tu computador.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  const btnAbrir=document.getElementById("abrirAyudaVoz"),modal=document.getElementById("modalAyudaVoz"),btnCerrar=document.getElementById("cerrarAyudaVoz");
+  const btnTodo=document.getElementById("vozLeerTodo"),btnPant=document.getElementById("vozLeerPantalla"),btnPausa=document.getElementById("vozPausar"),btnStop=document.getElementById("vozDetener"),selVel=document.getElementById("vozVel"),est=document.getElementById("vozEstado");
+  if(!btnAbrir||!modal)return;
+  const soporta="speechSynthesis" in window && typeof SpeechSynthesisUtterance!=="undefined";
+  let ultimoFoco=null;
+  function anunciar(t){est.textContent=t}
+  function detenerVoz(){if(soporta){window.speechSynthesis.cancel();btnPausa.textContent="⏸ Pausar"}}
+  function hablar(texto,etiqueta){
+    if(!soporta){anunciar("Tu navegador no incluye síntesis de voz automática; puedes recorrer el manual completo con tu lector de pantalla.");return}
+    window.speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(texto);
+    u.lang="es-CO";
+    u.rate=parseFloat(selVel.value)||1;
+    const voces=window.speechSynthesis.getVoices();
+    const vozEs=voces.find(v=>/^es/i.test(v.lang));
+    if(vozEs)u.voice=vozEs;
+    u.onstart=()=>anunciar("Reproduciendo: "+etiqueta);
+    u.onend=()=>{btnPausa.textContent="⏸ Pausar";anunciar("Lectura finalizada.")};
+    u.onerror=()=>anunciar("No se pudo reproducir la voz en este navegador.");
+    window.speechSynthesis.speak(u);
+  }
+  function abrir(){ultimoFoco=document.activeElement;modal.hidden=false;btnAbrir.setAttribute("aria-expanded","true");btnTodo.focus()}
+  function cerrar(){detenerVoz();modal.hidden=true;btnAbrir.setAttribute("aria-expanded","false");if(ultimoFoco&&ultimoFoco.focus)ultimoFoco.focus()}
+  btnAbrir.addEventListener("click",abrir);
+  btnCerrar.addEventListener("click",cerrar);
+  modal.addEventListener("click",e=>{if(e.target===modal)cerrar()});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!modal.hidden)cerrar();if(e.altKey&&(e.key==="h"||e.key==="H")){e.preventDefault();modal.hidden?abrir():cerrar()}});
+  btnTodo.addEventListener("click",()=>{const txt="Manual de ayuda e instructivo de voz de Matriz, Cronograma y Presupuesto. "+document.getElementById("ayudaManualTexto").innerText;hablar(txt,"instructivo completo")});
+  btnPant.addEventListener("click",()=>{const act=document.querySelector("main>section.activa, main>section:not([hidden])")||document.querySelector("main");const txt=act?act.innerText.slice(0,3500):"No hay sección visible.";hablar(txt,"ficha o sección actual")});
+  btnPausa.addEventListener("click",()=>{if(!soporta)return;if(window.speechSynthesis.paused){window.speechSynthesis.resume();btnPausa.textContent="⏸ Pausar";anunciar("Lectura reanudada.")}else if(window.speechSynthesis.speaking){window.speechSynthesis.pause();btnPausa.textContent="▶ Reanudar";anunciar("Lectura en pausa.")}});
+  btnStop.addEventListener("click",()=>{detenerVoz();anunciar("Lectura detenida.")});
+})();
 </script>
 <script src="identidad/barra.js" defer></script></body>
 </html>
