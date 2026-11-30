@@ -560,6 +560,7 @@ html body nav.top nav.indice a.activo{background:var(--pv-ink);border-color:var(
 html body nav.top nav.indice a.activo b{color:#C9D4E0}
 @media (max-width:760px){html body nav.top .pv-sub{padding:0 14px 8px}}
 /* ===== Fase 2: fichas de la Matriz con prompt vivo ===== */
+nav.toc{max-height:calc(100vh - 110px);overflow-y:auto;padding-bottom:18px;z-index:20}
 nav.toc .n{display:inline-block;min-width:2.6em;font-family:var(--f-body)!important;font-weight:700;color:var(--pv-muted)}
 nav.toc a[aria-current] .n{color:var(--p2)}
 nav.toc li.pv-tgrp{font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--pv-muted);margin:12px 8px 2px}
@@ -622,22 +623,22 @@ html body .portada .sub,html body .reflexion{max-width:74ch}
 
 <nav class="toc" aria-label="Contenido">
   <ol>
-    <li><a href="#que-es"><span class="n">2</span>Qué es la matriz</a></li>
-    <li><a href="#kit"><span class="n">2.0</span>Antes de empezar</a></li>
-    <li><a href="#ficha0"><span class="n">2.0 a</span>Instrucciones fijas</a></li>
-    <li><a href="#volcado"><span class="n">2.0 b</span>La idea inicial</a></li>
-    <li><a href="#cuaderno"><span class="n">2.0 c</span>Documento del proyecto</a></li>
-    <li><a href="#ficha1"><span class="n">2.1</span>Objeto y pregunta</a></li>
-    <li><a href="#ficha2"><span class="n">2.2</span>Objetivos</a></li>
-    <li><a href="#ficha3"><span class="n">2.3</span>Técnicas e instrumentos</a></li>
-    <li><a href="#ficha4"><span class="n">2.4</span>Población y selección</a></li>
-    <li><a href="#ficha5"><span class="n">2.5</span>Ruta metodológica</a></li>
-    <li><a href="#ficha6"><span class="n">2.6</span>Jurado crítico</a></li>
-    <li><a href="#ficha7"><span class="n">2.7</span>Matriz final</a></li>
-    <li><a href="#informe"><span class="n">2.8</span>Matriz de coherencia</a></li>
-    <li><a href="#mapa"><span class="n">4</span>Mapa del proyecto</a></li>
-    <li><a href="#cronograma"><span class="n">5a</span>Cronograma</a></li>
-    <li><a href="#presupuesto"><span class="n">5b</span>Presupuesto</a></li>
+    <li><a href="#que-es"><span class="n">1</span>Qué es la matriz</a></li>
+    <li><a href="#kit"><span class="n">1.0</span>Antes de empezar</a></li>
+    <li><a href="#ficha0"><span class="n">1.0 a</span>Instrucciones fijas</a></li>
+    <li><a href="#volcado"><span class="n">1.0 b</span>La idea inicial</a></li>
+    <li><a href="#cuaderno"><span class="n">1.0 c</span>Documento del proyecto</a></li>
+    <li><a href="#ficha1"><span class="n">1.1</span>Objeto y pregunta</a></li>
+    <li><a href="#ficha2"><span class="n">1.2</span>Objetivos</a></li>
+    <li><a href="#ficha3"><span class="n">1.3</span>Técnicas e instrumentos</a></li>
+    <li><a href="#ficha4"><span class="n">1.4</span>Población y selección</a></li>
+    <li><a href="#ficha5"><span class="n">1.5</span>Ruta metodológica</a></li>
+    <li><a href="#ficha6"><span class="n">1.6</span>Jurado crítico</a></li>
+    <li><a href="#ficha7"><span class="n">1.7</span>Matriz final</a></li>
+    <li><a href="#informe"><span class="n">1.8</span>Matriz de coherencia</a></li>
+    <li><a href="#mapa"><span class="n">3</span>Mapa del proyecto</a></li>
+    <li><a href="#cronograma"><span class="n">4a</span>Cronograma</a></li>
+    <li><a href="#presupuesto"><span class="n">4b</span>Presupuesto</a></li>
     <li><a href="#patrones"><span class="n">·</span>Mejorar un prompt</a></li>
     <li><a href="#errores"><span class="n">·</span>Errores comunes</a></li>
     <li><a href="#glosario"><span class="n">·</span>Glosario</a></li>
@@ -647,7 +648,7 @@ html body .portada .sub,html body .reflexion{max-width:74ch}
 <main>
 
 <section id="que-es">
-  <h2><span class="n">Paso 2 · Empiece aquí</span>Qué es la matriz de coherencia y cuándo se hace</h2>
+  <h2><span class="n">Paso 1 · Empiece aquí</span>Qué es la matriz de coherencia y cuándo se hace</h2>
   <p class="mi-lead">La matriz de coherencia es un instrumento de diseño metodológico que articula en una sola estructura los componentes de la investigación: el objeto de estudio, las categorías o variables, la pregunta, el objetivo general y los específicos, el enfoque y el diseño, las técnicas e instrumentos, la población y el método de análisis. Su lectura de conjunto permite examinar la coherencia interna del proyecto, es decir, la correspondencia lógica entre lo que se pregunta, lo que se propone alcanzar y el modo en que se indaga.</p>
   <div class="steps">
     <div class="card"><b>Qué es</b><p>Una herramienta de planeación, no un capítulo de la tesis. Resume en una vista lo que el proyecto quiere saber, cómo lo va a averiguar y con quién. Si una fila no se puede llenar, a esa parte del proyecto aún le falta decisión.</p></div>
@@ -657,11 +658,11 @@ html body .portada .sub,html body .reflexion{max-width:74ch}
   <h3 class="momentos-t">La matriz no se termina: se ajusta</h3>
   <p class="mo-ciclo"><b>Construir</b> → <b>Ajustar</b> → <b>Consultar</b> <span>↻ y vuelve a ajustarse cuando algo cambia</span></p>
   <div class="mo" id="momentos">
-    <div class="mo-tabs" role="tablist" aria-label="Ciclo de la matriz"><button type="button" role="tab" class="mo-tab" id="mo-t0" aria-controls="mo-panel" aria-selected="true" data-i="0"><span class="mo-n">Versión 1</span><span class="mo-l">Construir</span><span class="mo-lugar">Después de la idea inicial</span></button><button type="button" role="tab" class="mo-tab" id="mo-t1" aria-controls="mo-panel" aria-selected="false" data-i="1"><span class="mo-n">Versión 2</span><span class="mo-l">Ajustar</span><span class="mo-lugar">Se alimenta de la revisión de literatura (Ruta, paso 3)</span></button><button type="button" role="tab" class="mo-tab" id="mo-t2" aria-controls="mo-panel" aria-selected="false" data-i="2"><span class="mo-n">Versión viva</span><span class="mo-l">Consultar</span><span class="mo-lugar">Durante todo el proyecto ↻</span></button></div>
+    <div class="mo-tabs" role="tablist" aria-label="Ciclo de la matriz"><button type="button" role="tab" class="mo-tab" id="mo-t0" aria-controls="mo-panel" aria-selected="true" data-i="0"><span class="mo-n">Versión 1</span><span class="mo-l">Construir</span><span class="mo-lugar">Después de la idea inicial</span></button><button type="button" role="tab" class="mo-tab" id="mo-t1" aria-controls="mo-panel" aria-selected="false" data-i="1"><span class="mo-n">Versión 2</span><span class="mo-l">Ajustar</span><span class="mo-lugar">Se alimenta de la revisión de literatura (Ruta, paso 2)</span></button><button type="button" role="tab" class="mo-tab" id="mo-t2" aria-controls="mo-panel" aria-selected="false" data-i="2"><span class="mo-n">Versión viva</span><span class="mo-l">Consultar</span><span class="mo-lugar">Durante todo el proyecto ↻</span></button></div>
     <div class="mo-panel" id="mo-panel" role="tabpanel" aria-live="polite"><div><p class="mo-donde">Versión 1 de la matriz</p><h4 class="mo-t">Construir</h4><p class="mo-d">Después de la idea inicial y una primera lectura exploratoria, escriba la primera matriz con la ficha P1 y las fichas F1 a F7. Es un borrador: está bien que todavía tenga huecos.</p></div><div class="mo-acc"><a class="mo-btn" href="#volcado">Ir a las fichas →</a><a class="mo-sec" href="#" hidden></a></div></div>
   </div>
   <p class="momentos-nota">Revísela con su asesor en cada entrega: cuando cambia una parte, revise que las demás sigan sosteniéndose.</p>
-  <script>(function(){const D=[{"n":"Versión 1","t":"Construir","w":"Después de la idea inicial","d":"Después de la idea inicial y una primera lectura exploratoria, escriba la primera matriz con la ficha P1 y las fichas F1 a F7. Es un borrador: está bien que todavía tenga huecos.","b":"Ir a las fichas →","h":"#volcado"},{"n":"Versión 2","t":"Ajustar","w":"Se alimenta de la revisión de literatura (Ruta, paso 3)","d":"Haga la revisión de literatura en la Ruta y vuelva con lo que encontró: corrija la pregunta, los objetivos o el diseño, y revise el flujograma con su asesor para ver qué quedó vacío o suelto.","b":"Ir al mapa del proyecto →","h":"#mapa","s":"¿Aún no hace la revisión? Ir a la Ruta ↗","sh":"https://investigium.github.io/ruta-investigacion-ia/#rsl"},{"n":"Versión viva","t":"Consultar","w":"Durante todo el proyecto ↻","d":"Durante el diseño, el campo, el análisis y la escritura, la matriz es su brújula: cada decisión se contrasta con ella. Si algo cambia, vuelva a ajustarla y revise que las demás partes sigan sosteniéndose.","b":"Ir al cronograma →","h":"#cronograma","s":"Ver las etapas en la Ruta ↗","sh":"https://investigium.github.io/ruta-investigacion-ia/#ruta"}];const box=document.getElementById("momentos");if(!box)return;const tabs=[...box.querySelectorAll(".mo-tab")];const P=box.querySelector(".mo-panel");
+  <script>(function(){const D=[{"n":"Versión 1","t":"Construir","w":"Después de la idea inicial","d":"Después de la idea inicial y una primera lectura exploratoria, escriba la primera matriz con la ficha P1 y las fichas F1 a F7. Es un borrador: está bien que todavía tenga huecos.","b":"Ir a las fichas →","h":"#volcado"},{"n":"Versión 2","t":"Ajustar","w":"Se alimenta de la revisión de literatura (Ruta, paso 2)","d":"Haga la revisión de literatura en la Ruta y vuelva con lo que encontró: corrija la pregunta, los objetivos o el diseño, y revise el flujograma con su asesor para ver qué quedó vacío o suelto.","b":"Ir al mapa del proyecto →","h":"#mapa","s":"¿Aún no hace la revisión? Ir a la Ruta ↗","sh":"https://investigium.github.io/ruta-investigacion-ia/#rsl"},{"n":"Versión viva","t":"Consultar","w":"Durante todo el proyecto ↻","d":"Durante el diseño, el campo, el análisis y la escritura, la matriz es su brújula: cada decisión se contrasta con ella. Si algo cambia, vuelva a ajustarla y revise que las demás partes sigan sosteniéndose.","b":"Ir al cronograma →","h":"#cronograma","s":"Ver las etapas en la Ruta ↗","sh":"https://investigium.github.io/ruta-investigacion-ia/#ruta"}];const box=document.getElementById("momentos");if(!box)return;const tabs=[...box.querySelectorAll(".mo-tab")];const P=box.querySelector(".mo-panel");
   function sel(i,f){tabs.forEach((t,k)=>{t.setAttribute("aria-selected",k===i?"true":"false");t.tabIndex=k===i?0:-1});const x=D[i];P.querySelector(".mo-donde").textContent=x.n+" de la matriz";P.querySelector(".mo-t").textContent=x.t;P.querySelector(".mo-d").textContent=x.d;const a=P.querySelector(".mo-btn");a.textContent=x.b;a.href=x.h;const s=P.querySelector(".mo-sec");if(x.s){s.hidden=false;s.textContent=x.s;s.href=x.sh}else s.hidden=true;if(f)tabs[i].focus()}
   tabs.forEach((t,i)=>{t.addEventListener("click",()=>sel(i));t.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){e.preventDefault();sel((i+1)%3,1)}if(e.key==="ArrowLeft"){e.preventDefault();sel((i+2)%3,1)}})});sel(0)})();</script>
 </section>
@@ -687,7 +688,7 @@ html body .portada .sub,html body .reflexion{max-width:74ch}
 </section>
 
 <section id="ficha0">
-  <h2><span class="n">Paso 2.0 a</span>Instrucciones fijas para su IA</h2>
+  <h2><span class="n">Paso 1.0 a</span>Instrucciones fijas para su IA</h2>
   <p>Fija el comportamiento del asistente. Sin estas reglas, la IA tiende a elogiar, a completar con referencias que no existen y a escribir la tesis por usted.</p>
   <p class="note"><strong>Cuide a sus participantes.</strong> Antes de pegar entrevistas, notas de campo o cualquier dato en una IA, quite nombres, instituciones identificables, teléfonos y otros datos personales, y use seudónimos. Así protege la confidencialidad que prometió en el consentimiento informado y cumple la Ley 1581 de 2012 de protección de datos.</p>
   <div class="prompt"><div class="bar"><strong>Ficha 0 · instrucciones del proyecto</strong><button class="copy" type="button">Copiar para su IA</button></div>
@@ -706,7 +707,7 @@ Mi proyecto en una frase: [tema, población y lugar]</pre><p class="pega"><span 
 </section>
 
 <section id="volcado">
-  <h2><span class="n">Paso 2.0 b</span>Poner por escrito la idea inicial</h2>
+  <h2><span class="n">Paso 1.0 b</span>Poner por escrito la idea inicial</h2>
   <p>Grabe o escriba sin editar lo que le inquieta de su práctica docente, como si se lo contara a un colega. Luego pida a la IA que lo ordene.</p>
   <div class="prompt"><div class="bar"><strong>Contar la idea en voz alta</strong><button class="copy" type="button">Copiar para su IA</button></div>
 <pre>Te pego una transcripción sin editar de lo que me inquieta de mi práctica docente. No la mejores ni la resumas. Ordénala en cinco listas:
@@ -736,7 +737,7 @@ No agregues autores que no estén en los adjuntos.</pre><p class="pega"><span ar
 </section>
 
 <section id="cuaderno">
-  <h2><span class="n">Paso 2.0 c</span>Un documento único para todo el proyecto</h2>
+  <h2><span class="n">Paso 1.0 c</span>Un documento único para todo el proyecto</h2>
   <p>Su IA lo entrevista durante unos 20 minutos y, con sus respuestas, redacta un cuaderno: una página que resume su proyecto. Usted lo guarda en la carpeta mi_proyecto y lo adjunta al comienzo de cada conversación, para que la IA no empiece de cero.</p>
   <div class="prompt"><div class="bar"><strong>Entrevista para el cuaderno</strong><button class="copy" type="button">Copiar para su IA</button></div>
 <pre>Entrevístame para construir el cuaderno de mi proyecto de investigación. Hazme una sola pregunta a la vez y espera mi respuesta. Cubre, en este orden:
@@ -768,7 +769,7 @@ Cuando termines, redacta el cuaderno en no más de una página, con un subtítul
 </section>
 
 <section id="ficha1">
-  <h2><span class="n">Paso 2.1</span>Definir el objeto de estudio y la pregunta</h2>
+  <h2><span class="n">Paso 1.1</span>Definir el objeto de estudio y la pregunta</h2>
   <p>El objeto y la pregunta deben nombrar el mismo fenómeno, con el mismo alcance, población y lugar. Para preguntas cualitativas sirve el esquema SPIDER: muestra (S), fenómeno de interés (PI), diseño (D), evaluación o experiencia (E) y tipo de investigación (R).</p>
   <div class="prompt"><div class="bar"><strong>Formular con SPIDER</strong><button class="copy" type="button">Copiar para su IA</button></div>
 <pre>Con mi cuaderno del proyecto (adjunto), propón tres versiones de la pregunta de investigación, cada una desglosada con SPIDER:
@@ -796,7 +797,7 @@ Inquietud de partida: [su pregunta de la lista C]</pre><p class="pega"><span ari
 </section>
 
 <section id="ficha2">
-  <h2><span class="n">Paso 2.2</span>Redactar el objetivo general y los específicos</h2>
+  <h2><span class="n">Paso 1.2</span>Redactar el objetivo general y los específicos</h2>
   <p>El objetivo general responde la pregunta con un verbo de conocimiento. Los específicos, sumados, alcanzan el general sin desbordarlo. La falla más común: la pregunta dice «¿cómo…?» y el objetivo dice «implementar».</p>
   <div class="prompt"><div class="bar"><strong>Revisar objetivos</strong><button class="copy" type="button">Copiar para su IA</button></div>
 <pre>Esta es mi pregunta y mis objetivos:
@@ -823,7 +824,7 @@ Al final, califica la relación pregunta-objetivo general y la relación general
 </section>
 
 <section id="ficha3">
-  <h2><span class="n">Paso 2.3</span>Elegir técnicas e instrumentos para cada objetivo</h2>
+  <h2><span class="n">Paso 1.3</span>Elegir técnicas e instrumentos para cada objetivo</h2>
   <p>Cada objetivo necesita al menos una técnica y un instrumento propios. Una secuencia didáctica, una estrategia o un formato de planeación son productos del estudio, no instrumentos de captura.</p>
   <div class="prompt"><div class="bar"><strong>Alinear objetivos y técnicas</strong><button class="copy" type="button">Copiar para su IA</button></div>
 <pre>Arma una tabla con una fila por objetivo específico y estas columnas: objetivo | tipo de dato que necesita | técnica | instrumento | quién responde.
@@ -841,7 +842,7 @@ Reglas:
 </section>
 
 <section id="ficha4">
-  <h2><span class="n">Paso 2.4</span>Definir la población y cómo seleccionarla</h2>
+  <h2><span class="n">Paso 1.4</span>Definir la población y cómo seleccionarla</h2>
   <p>La matriz pregunta cuatro cosas: quiénes, dónde, cuántos y por qué ellos y no otros. El criterio de selección debe ser coherente con el enfoque.</p>
   <div class="prompt"><div class="bar"><strong>Completar la población</strong><button class="copy" type="button">Copiar para su IA</button></div>
 <pre>Revisa la descripción de mi población:
@@ -861,7 +862,7 @@ Luego:
 </section>
 
 <section id="ficha5">
-  <h2><span class="n">Paso 2.5</span>Ubicar el proyecto en su ruta metodológica</h2>
+  <h2><span class="n">Paso 1.5</span>Ubicar el proyecto en su ruta metodológica</h2>
   <p>Ubique su proyecto en siete niveles, de lo general a lo concreto. Cada nivel debe ser coherente con el anterior y con su pregunta. La columna de análisis no puede quedar vacía: nombre un procedimiento y diga cómo se aplica.</p>
   <div class="scroll" tabindex="0" role="region" aria-label="Niveles de la ruta metodológica"><table>
     <thead><tr><th>Nivel</th><th>Qué decide</th><th>Opciones frecuentes</th><th>Referentes</th></tr></thead>
@@ -912,7 +913,7 @@ No mezcles más de dos métodos. Si sugieres autores de referencia, márcalos [P
 </section>
 
 <section id="ficha6">
-  <h2><span class="n">Paso 2.6</span>Someter la matriz a un jurado crítico</h2>
+  <h2><span class="n">Paso 1.6</span>Someter la matriz a un jurado crítico</h2>
   <p>Un jurado que solo objeta. Úselo cuando la matriz esté completa, con la rúbrica de ocho criterios de este libro.</p>
   <div class="prompt"><div class="bar"><strong>Jurado con la rúbrica de coherencia</strong><button class="copy" type="button">Copiar para su IA</button></div>
 <pre>Actúa como jurado exigente de trabajos de grado. Solo presentas objeciones; no elogias ni resumes.
@@ -934,7 +935,7 @@ Matriz: [pegue o adjunte]</pre><p class="pega"><span aria-hidden="true">↪</spa
 </section>
 
 <section id="ficha7">
-  <h2><span class="n">Paso 2.7</span>Entregar la matriz en un formato fijo</h2>
+  <h2><span class="n">Paso 1.7</span>Entregar la matriz en un formato fijo</h2>
   <p>Control de formato: la IA ordena lo que usted ya decidió en la estructura del formato oficial, sin agregar contenido.</p>
   <div class="prompt"><div class="bar"><strong>Consolidar la matriz</strong><button class="copy" type="button">Copiar para su IA</button></div>
 <pre>Ordena mis decisiones en la matriz de coherencia interna con exactamente estos campos y en este orden. No agregues contenido que yo no haya escrito; si un campo falta, escribe [PENDIENTE].
@@ -954,7 +955,7 @@ Mis decisiones: [pegue el material de las fichas 1 a 6]</pre><p class="pega"><sp
 </section>
 
 <section id="informe">
-  <h2><span class="n">Paso 2.8</span>Obtener su matriz de coherencia</h2>
+  <h2><span class="n">Paso 1.8</span>Obtener su matriz de coherencia</h2>
   <p>La IA lee lo que escribió en las fichas, lo evalúa con la rúbrica de ocho criterios (ausente, débil, parcial o coherente) y redacta observaciones sobre su matriz. Si abrió el libro dentro de su IA, la evaluación se hace aquí mismo; si no, o si trabaja con otra IA (ChatGPT, Gemini, Copilot u otra), copie el prompt de evaluación, péguelo en la IA que escogió y traiga la respuesta al recuadro. Su matriz de coherencia, con la evaluación, se descarga en Word.</p>
   <div class="work"><h3>Lo que lleva escrito</h3><div class="progress" id="progress"></div></div>
   <div class="actions">
@@ -1319,7 +1320,7 @@ if(window.claude&&claude.use){
 const b=document.getElementById("cargarEjemplo"),e=document.getElementById("ejEstado");if(!b)return;
 b.addEventListener("click",()=>{let hay=false;try{const v=JSON.parse(localStorage.getItem("libro-prompts-matriz-v1")||"null");hay=!!(v&&(v.pregunta||"").trim()&&v.pregunta!==EJ_LIBRO.pregunta)}catch(_){}
   if(hay&&!b.dataset.armed){b.dataset.armed="1";b.textContent="Confirmar: reemplazar mi matriz";e.textContent="Ya tiene una matriz escrita en este navegador. Si la quiere conservar, descargue antes su matriz en Word.";setTimeout(()=>{delete b.dataset.armed;b.textContent="Abrir el ejemplo resuelto"},8000);return}
-  try{localStorage.setItem("libro-prompts-matriz-v1",JSON.stringify(EJ_LIBRO))}catch(_){e.textContent="Este navegador no permite guardar datos.";return}
+  try{localStorage.setItem("libro-prompts-matriz-v1",JSON.stringify(EJ_LIBRO));localStorage.setItem("libro-presupuesto-v1",JSON.stringify({entidad:"Convocatoria ejemplo MinCiencias",items:[{rubro:"Personal",oe:-1,desc:"Investigador principal (dedicación parcial, 6 meses)",just:"Dirección metodológica y análisis de corpus",cant:6,vu:1800000,fuente:"ces"},{rubro:"Software",oe:0,desc:"Licencia anual de software de análisis cualitativo",just:"Codificación de entrevistas y bitácoras",cant:1,vu:450000,fuente:"fin"},{rubro:"Materiales e insumos",oe:1,desc:"Papelería y guías impresas para talleres",just:"Registro de borradores y sesiones",cant:15,vu:25000,fuente:"fin"},{rubro:"Servicios técnicos",oe:2,desc:"Transcripción y revisión de audio de grupos focales",just:"Asegurar fidelidad textual de los registros",cant:3,vu:280000,fuente:"fin"},{rubro:"Publicaciones y divulgación",oe:-1,desc:"Corrección de estilo y socialización de resultados",just:"Divulgación académica del proyecto",cant:1,vu:600000,fuente:"cef"}]}))}catch(_){e.textContent="Este navegador no permite guardar datos.";return}
   try{sessionStorage.setItem("libro-ir","ficha1")}catch(_){}location.reload()});
 })();
 (function(){let ir=null;try{ir=sessionStorage.getItem("libro-ir");sessionStorage.removeItem("libro-ir")}catch(_){}if(!ir)return;
@@ -1898,7 +1899,7 @@ const g=document.getElementById("genStatus");st.textContent="Preparando el docum
 try{
 (function(){
   var KEY='libro-prompts-matriz-v1';
-  var COD={'que-es':'2','kit':'2.0','ficha0':'2.0 a','volcado':'2.0 b','cuaderno':'2.0 c','ficha1':'2.1','ficha2':'2.2','ficha3':'2.3','ficha4':'2.4','ficha5':'2.5','ficha6':'2.6','ficha7':'2.7','informe':'2.8','mapa':'4','cronograma':'5'};
+  var COD={'que-es':'1','kit':'1.0','ficha0':'1.0 a','volcado':'1.0 b','cuaderno':'1.0 c','ficha1':'1.1','ficha2':'1.2','ficha3':'1.3','ficha4':'1.4','ficha5':'1.5','ficha6':'1.6','ficha7':'1.7','informe':'1.8','mapa':'3','cronograma':'4a','presupuesto':'4b'};
   var esc=function(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
   function st(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(_){return{}}}
   function oes(s){return (s.oes||[]).filter(function(o){return o&&((o.t||'').trim()||(o.tec||'').trim()||(o.ins||'').trim())})}
