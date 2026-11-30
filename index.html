@@ -328,6 +328,24 @@ input[type=month],input[type=number],.field select{font:inherit;font-size:.92rem
 input[type=month]:focus,input[type=number]:focus,.field select:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 2px var(--accent-soft)}
 .gm.on::after{left:-1px;right:-1px}.gm.ini::after{left:3px}.gm.fin::after{right:3px}
 main>section{min-width:0}
+/* ===== Presupuesto ===== */
+:root[data-theme=light] .sig-ruta a{color:#174a7e}
+@media (prefers-color-scheme:light){:root:not([data-theme=dark]) .sig-ruta a{color:#174a7e}}
+.pr-lista{display:grid;gap:8px;margin-top:14px}
+.pr-item{border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.pr-item summary{list-style:none;cursor:pointer;padding:11px 14px;display:grid;grid-template-columns:minmax(150px,1.1fr) 2fr auto;gap:2px 14px;align-items:baseline}
+.pr-item summary::-webkit-details-marker{display:none}
+.pr-r{font-weight:700;color:var(--ink)}.pr-d{color:var(--text)}.pr-v{font-weight:700;color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}
+.pr-f{grid-column:1/-1;font-size:.78rem;color:var(--muted)}
+.pr-ayuda{font-size:.84rem;color:var(--muted);margin:0}.pr-sub{margin:0;font-size:.9rem}
+.pr-tabla-wrap{overflow-x:auto;margin-top:18px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.pr-tabla{width:100%;border-collapse:collapse;font-size:.86rem;min-width:640px}
+.pr-tabla caption{text-align:left;padding:12px 14px 4px;font-weight:700;color:var(--ink)}
+.pr-tabla th,.pr-tabla td{padding:9px 12px;border-top:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
+.pr-tabla th{background:transparent;color:var(--ink)}.pr-tabla th:first-child{text-align:left}.pr-tabla thead th{font-weight:650;color:var(--muted);font-size:.78rem}
+.pr-tabla tfoot th,.pr-tabla tfoot td{font-weight:700;color:var(--ink)}
+.pr-resumen{font-weight:650;color:var(--ink);margin:12px 0 0}
+@media (max-width:640px){.pr-item summary{grid-template-columns:1fr auto}.pr-d{grid-column:1/-1;grid-row:2}}
 @media (max-width:760px){.mapa-barra{padding:10px}.mapa-leyenda{font-size:.72rem;gap:8px}.mapa-barra .actions .btn{font-size:.8rem;padding:7px 10px}}
 .sig-ruta{margin:22px 0 0;padding:14px 16px;border-radius:12px;background:var(--accent-soft);font-weight:600}.sig-ruta a{color:var(--accent)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -588,13 +606,14 @@ html body .portada .sub,html body .reflexion{max-width:74ch}
     <li><a href="https://investigium.github.io/ruta-investigacion-ia/#rsl"><b data-n="3">3</b> Literatura ↗</a></li>
     <li><a href="#mapa"><b data-n="4">4</b> Mapa</a></li>
     <li><a href="#cronograma"><b data-n="5">5</b> Cronograma</a></li>
+    <li><a href="#presupuesto"><b data-n="5">5</b> Presupuesto</a></li>
     <li><a href="https://investigium.github.io/ruta-investigacion-ia/#engranaje"><b data-n="6">6</b> Resumen ↗</a></li>
     <li><a href="https://investigium.github.io/ruta-investigacion-ia/#rubrica"><b data-n="7">7</b> Evaluación ↗</a></li>
     <li class="ap"><a href="https://investigium.github.io/ruta-investigacion-ia/#sistema">Archivos ↗</a></li>
     <li class="ap"><a href="https://investigium.github.io/ruta-investigacion-ia/#comentarios">Contacto ↗</a></li>
   </ul>
 </div></nav>
-<script>(function(){function u(){const h=location.hash;const k=h==="#mapa"?"#mapa":h==="#cronograma"?"#cronograma":"#que-es";document.querySelectorAll('nav.top ul a').forEach(a=>{if(a.getAttribute("href")===k)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")})}addEventListener("hashchange",u);u()})();</script>
+<script>(function(){function u(){const h=location.hash;const k=h==="#mapa"?"#mapa":h==="#cronograma"?"#cronograma":h==="#presupuesto"?"#presupuesto":"#que-es";document.querySelectorAll('nav.top ul a').forEach(a=>{if(a.getAttribute("href")===k)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")})}addEventListener("hashchange",u);u()})();</script>
 <div class="wrap">
 <header class="top ec-portada">
   <div class="lado-top"><figure class="marca-lado"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 1000' width='1000' height='1000'%3E%3Crect width='1000' height='1000' rx='120' fill='%23ffffff'/%3E%3Crect x='6' y='6' width='988' height='988' rx='114' fill='none' stroke='%23d6e2ec' stroke-width='12'/%3E%3Cg transform='translate(500 250) scale(2.7) translate(-133 -77)'%3E%3Cpath d='M151 93L174 116' stroke='%232b6693' stroke-width='10.5' stroke-linecap='round'/%3E%3Ccircle cx='128' cy='70' r='34.5' fill='%232b6693' stroke='%232b6693' stroke-width='6.7'/%3E%3Ccircle cx='128' cy='70' r='26' fill='none' stroke='%23ffffff' stroke-width='2.9'/%3E%3Cpath fill='%23ffffff' d='M125 85.5Q123 82 121.5 77.5Q119.5 73.5 118 69.5Q116.5 65.5 115 61.5Q114 58 113 55H120.5Q121.5 57.5 122.5 61Q123.5 64 124.5 67Q125.5 70 126.5 72.5Q127.5 75.5 128.5 77.5Q129.5 75.5 130.5 72.5Q131.5 70 132.5 67Q133.5 64 134.5 61Q135.5 57.5 136.5 55H144Q143 58 141.5 61.5Q140 65.5 138.5 69.5Q137 73.5 135 77.5Q133.5 82 131.5 85.5Z'/%3E%3C/g%3E%3Cpath fill='%231f4f78' d='M123.5 600H105.5V521.5H123.5ZM125.5 498.5Q125.5 503.5 122 506.5Q119 509.5 114.5 509.5Q109.5 509.5 106.5 506.5Q103 503.5 103 498.5Q103 493.5 106.5 490.5Q109.5 487.5 114.5 487.5Q119 487.5 122 490.5Q125.5 493.5 125.5 498.5ZM146.5 524Q152 522.5 160 521Q168.5 520 179 520Q188.5 520 195 522.5Q201.5 525 205 530Q209 534.5 210.5 541.5Q212 548 212 556V600H194V559Q194 552.5 193 548Q192.5 543.5 190.5 541Q188.5 538 185.5 537Q182 535.5 177.5 535.5Q174 535.5 170 536Q166.5 536.5 164.5 536.5V600H146.5ZM254.5 600Q247 584.5 239 564.5Q231 544.5 224.5 521.5H244Q245.5 528 248 535.5Q250 543.5 252.5 551Q255 558.5 257.5 565.5Q260 572.5 262.5 578.5Q264.5 572.5 267.5 565.5Q270 558.5 272.5 551Q275 543.5 277 535.5Q279.5 528 281 521.5H299.5Q293 544.5 285.5 564.5Q277.5 584.5 270 600ZM309 561Q309 551 312 543Q315 535 320 530Q325 525 332 522Q338.5 519.5 345.5 519.5Q361.5 519.5 370.5 529.5Q379.5 539.5 379.5 559.5Q379.5 561 379.5 563Q379.5 565 379.5 566.5H327.5Q328.5 576 334 581Q340 586 351.5 586Q358 586 363.5 585Q369 584 372 582.5L374.5 597.5Q373 598 370.5 599Q368 599.5 364.5 600.5Q361 601 357 601.5Q353 602 349 602Q339 602 331 599Q323.5 596 318.5 590.5Q313.5 585 311 577.5Q309 570 309 561ZM361.5 553Q361.5 549.5 360.5 546Q359.5 542.5 357.5 540Q355.5 537.5 352.5 536Q349.5 535 345.5 535Q341 535 338 536.5Q335 538 333 540.5Q330.5 543 329.5 546.5Q328 549.5 327.5 553ZM418.5 587Q425.5 587 429 585Q432.5 583.5 432.5 579.5Q432.5 575.5 429 573Q425 570.5 417 567.5Q412 565.5 408 563.5Q404 561.5 401 559Q398 556 396 552Q394.5 548.5 394.5 543Q394.5 532 402.5 526Q410.5 519.5 424 519.5Q431 519.5 437 521Q443.5 522 446.5 523.5L443.5 538Q440.5 536.5 435.5 535.5Q431 534.5 425 534.5Q419.5 534.5 416 536.5Q412.5 538 412.5 542Q412.5 544 413 545.5Q414 547 415.5 548.5Q417 549.5 420 551Q422.5 552 426.5 553.5Q433 556 437.5 558Q442 560.5 445 563.5Q447.5 566.5 449 570Q450.5 574 450.5 579Q450.5 590.5 442 596Q434 602 418.5 602Q408 602 401.5 600Q395.5 598.5 393 597.5L396 582.5Q400 584 405.5 585.5Q411.5 587 418.5 587ZM466.5 501 484.5 498V521.5H512.5V536.5H484.5V568.5Q484.5 578 487.5 582Q490.5 586 498 586Q503 586 506.5 585Q510.5 584 512.5 583L515.5 597.5Q512.5 599 507.5 600.5Q502.5 602 495.5 602Q487 602 481.5 599.5Q476 597.5 472.5 593Q469 589 468 582.5Q466.5 576.5 466.5 569ZM548.5 600H530V521.5H548.5ZM550.5 498.5Q550.5 503.5 547 506.5Q543.5 509.5 539 509.5Q534.5 509.5 531.5 506.5Q528 503.5 528 498.5Q528 493.5 531.5 490.5Q534.5 487.5 539 487.5Q543.5 487.5 547 490.5Q550.5 493.5 550.5 498.5ZM585.5 559Q585.5 570.5 591 575.5Q596 581 603.5 581Q608 581 612 580Q615.5 578.5 618 577V536Q616 536 613.5 535.5Q610.5 535 606 535Q596 535 591 541.5Q585.5 548 585.5 559ZM636.5 592Q636.5 611 627 619.5Q617 628 597.5 628Q590.5 628 583.5 627Q576.5 626 571 624L574.5 608.5Q579 610.5 585 611.5Q591 613 598 613Q609 613 613.5 608Q618 604 618 595V592Q615.5 593 611 594.5Q606.5 596 601 596Q593.5 596 587 593.5Q581 591 576.5 586.5Q572 582 569.5 575Q567 568 567 559Q567 550 570 543Q572.5 536 577.5 530.5Q582.5 525.5 589.5 523Q597 520 606 520Q615 520 623 521Q630.5 522.5 636.5 524ZM677.5 600H659.5V521.5H677.5ZM679.5 498.5Q679.5 503.5 676.5 506.5Q673 509.5 668.5 509.5Q664 509.5 660.5 506.5Q657.5 503.5 657.5 498.5Q657.5 493.5 660.5 490.5Q664 487.5 668.5 487.5Q673 487.5 676.5 490.5Q679.5 493.5 679.5 498.5ZM765 597.5Q760 599 751.5 600.5Q743 602 733 602Q723.5 602 717 599Q711 596.5 707 591.5Q703 587 701.5 580Q700 573.5 700 565.5V521.5H718V562.5Q718 575 721.5 580.5Q725.5 586 734.5 586Q738 586 741.5 586Q745 585.5 747 585V521.5H765ZM833 559Q833 546.5 830 541Q827 535.5 818.5 535.5Q815.5 535.5 812 536Q808 536.5 806.5 536.5V600H788V524Q793.5 522.5 802 521Q810.5 520 820 520Q828 520 833 522Q838.5 524 842 527.5Q843.5 526.5 846 525Q848.5 523.5 851.5 522.5Q855 521.5 858.5 520.5Q862 520 865.5 520Q874.5 520 880.5 522.5Q886.5 525 890 530Q893 534.5 894.5 541.5Q896 548 896 556V600H877.5V559Q877.5 546.5 874.5 541Q871.5 535.5 863 535.5Q858.5 535.5 855 537Q851 538.5 849 539.5Q850 543.5 850.5 547.5Q851 552 851 556.5V600H833Z'/%3E%3Crect x='410' y='650' width='180' height='76' rx='38' fill='%232b6693'/%3E%3Cpath fill='%23fff' d='M474 699V705H452.5V673H460V699ZM506 705Q505.5 703.5 505 701.5Q504 700 503.5 698H491Q490.5 700 490 701.5Q489.5 703.5 489 705H481.5Q483 700 485 695.5Q486.5 691 488 687Q489.5 683.5 491 680Q492.5 676.5 494 673H501Q502.5 676.5 504 680Q505.5 683.5 507 687Q508.5 691 510 695.5Q512 700 513.5 705ZM497.5 680.5Q497 681 496.5 682Q496 683.5 495.5 685Q495 686.5 494.5 688.5Q493.5 690.5 493 692.5H502Q501 690.5 500.5 688.5Q500 686.5 499 685Q498.5 683.5 498 682Q497.5 681 497.5 680.5ZM534.5 705.5Q532 705.5 529 705.5Q526.5 705 524 704.5V673.5Q526 673 528.5 673Q531 673 533.5 673Q536.5 673 539 673Q541.5 673.5 543.5 674.5Q545.5 675.5 546.5 677.5Q547.5 679 547.5 681.5Q547.5 685.5 543.5 688Q546.5 689 548 691Q549 693 549 695.5Q549 700.5 545.5 703Q541.5 705.5 534.5 705.5ZM530.5 691V699.5Q531.5 699.5 532.5 699.5Q533.5 699.5 534.5 699.5Q537.5 699.5 539.5 698.5Q541.5 697.5 541.5 695Q541.5 693 540 692Q538.5 691 535.5 691ZM530.5 685.5H534Q537.5 685.5 539 685Q540.5 684 540.5 682Q540.5 680 539 679.5Q537.5 678.5 534.5 678.5Q533.5 678.5 532.5 678.5Q531.5 678.5 530.5 678.5Z'/%3E%3Cpath fill='%234a5866' d='M235 830.5Q231 830.5 228 829Q225 827 223 823.5Q221 820 221 815Q221 811.5 222.5 808.5Q223.5 805.5 225.5 803.5Q227 801.5 229.5 800.5Q232 799.5 235 799.5Q238 799.5 240 800.5Q242.5 801.5 243.5 803L241 806.5Q239.5 805.5 238.5 804.5Q237 804 235 804Q232.5 804 231 805.5Q229 806.5 228 809Q226.5 811.5 226.5 815Q226.5 818.5 228 821Q229 823.5 231 824.5Q232.5 826 235.5 826Q237 826 238.5 825Q240 824.5 241.5 823L244 826Q242.5 828.5 240 829.5Q238 830.5 235 830.5ZM258 830.5Q255.5 830.5 253 829Q250.5 827.5 249 825Q247.5 822.5 247.5 818.5Q247.5 815 249 812.5Q250.5 809.5 253 808.5Q255.5 807 258 807Q261 807 263.5 808.5Q266 809.5 267.5 812.5Q269 815 269 818.5Q269 822.5 267.5 825Q266 827.5 263.5 829Q261 830.5 258 830.5ZM258 826Q259.5 826 261 825.5Q262 824.5 263 822.5Q263.5 821 263.5 818.5Q263.5 816.5 263 815Q262 813 261 812Q259.5 811 258 811Q256.5 811 255.5 812Q254 813 253.5 815Q253 816.5 253 818.5Q253 821 253.5 822.5Q254 824.5 255.5 825.5Q256.5 826 258 826ZM274 830V807.5H278.5L279 810.5H279Q280.5 809 282.5 808Q284 807 286.5 807Q290 807 291.5 809Q293.5 811.5 293.5 816V830H288V816.5Q288 813.5 287 812.5Q286.5 811.5 284.5 811.5Q283 811.5 282 812Q281 813 279.5 814V830ZM306 830.5Q304 830.5 301.5 829.5Q299.5 829 297.5 827L300 824Q301.5 825.5 303 826Q304.5 826.5 306.5 826.5Q308 826.5 309 826Q310 825 310 824Q310 823 309.5 822.5Q308.5 821.5 307.5 821Q306.5 820.5 305 820Q303.5 819.5 302 819Q300.5 818 300 816.5Q299 815.5 299 813.5Q299 810.5 301 808.5Q303.5 807 307 807Q309.5 807 311.5 807.5Q313 808.5 314.5 809.5L312.5 812.5Q311 811.5 310 811.5Q308.5 811 307 811Q305.5 811 304.5 811.5Q304 812.5 304 813.5Q304 814 304.5 815Q305 815.5 306 816Q307 816 308.5 816.5Q310 817.5 311.5 818Q313 819 314 820.5Q315 821.5 315 823.5Q315 825.5 314 827Q313 828.5 311 829.5Q309 830.5 306 830.5ZM326.5 830.5Q323 830.5 321 828Q319.5 826 319.5 821.5V807.5H324.5V821Q324.5 823.5 325.5 825Q326.5 826 328 826Q329.5 826 331 825.5Q332 824.5 333 823V807.5H338.5V830H334L334 826.5H333.5Q332 828.5 330.5 829.5Q328.5 830.5 326.5 830.5ZM350.5 830.5Q348.5 830.5 347.5 829.5Q346.5 829 346 827.5Q345.5 826 345.5 824V797.5H350.5V824.5Q350.5 825.5 351 826Q351.5 826 351.5 826Q352 826 352 826Q352 826 352.5 826L353 830Q353 830 352 830.5Q351.5 830.5 350.5 830.5ZM365.5 830.5Q362 830.5 360 828Q358.5 826 358.5 822.5V811.5H355.5V807.5L359 807.5L359.5 800.5H364V807.5H369.5V811.5H364V822.5Q364 824 364.5 825Q365.5 826 367 826Q367.5 826 368 826Q369 826 369.5 826L370.5 829.5Q369.5 830 368.5 830Q367 830.5 365.5 830.5ZM383.5 830.5Q381 830.5 378.5 829Q376 827.5 374.5 825Q373 822.5 373 818.5Q373 815 374.5 812.5Q376 809.5 378.5 808.5Q381 807 383.5 807Q386.5 807 389 808.5Q391.5 809.5 393 812.5Q394.5 815 394.5 818.5Q394.5 822.5 393 825Q391.5 827.5 389 829Q386.5 830.5 383.5 830.5ZM383.5 826Q385 826 386.5 825.5Q387.5 824.5 388.5 822.5Q389 821 389 818.5Q389 816.5 388.5 815Q387.5 813 386.5 812Q385 811 383.5 811Q382 811 380.5 812Q379.5 813 379 815Q378.5 816.5 378.5 818.5Q378.5 821 379 822.5Q379.5 824.5 380.5 825.5Q382 826 383.5 826ZM399.5 830V807.5H404L404.5 811.5H404.5Q405.5 809 407.5 808Q409 807 411 807Q412 807 412.5 807Q413 807 413.5 807.5L412.5 812Q412 811.5 411.5 811.5Q411 811.5 410 811.5Q409 811.5 407.5 812.5Q406 813.5 405 816V830ZM416.5 830V807.5H422V830ZM415.5 804 421 796H427L427 796.5L419.5 804ZM434.5 830.5Q432.5 830.5 431 829.5Q429.5 829 428.5 827.5Q427.5 826 427.5 824Q427.5 820 430.5 818Q434 816 441 815.5Q441 814.5 440.5 813.5Q440 812.5 439 812Q438.5 811 436.5 811Q435 811 433.5 812Q432 812.5 430.5 813.5L428.5 810Q429.5 809 431 808.5Q432.5 807.5 434.5 807.5Q436 807 438 807Q440.5 807 442.5 808Q444.5 809 445 811.5Q446 813.5 446 816.5V830H442L441.5 827.5H441.5Q439.5 829 438 829.5Q436.5 830.5 434.5 830.5ZM436 826Q437.5 826 438.5 825.5Q439.5 825 441 824V819Q438 819.5 436 820Q434 820.5 433.5 821.5Q432.5 822.5 432.5 823.5Q432.5 825 433.5 825.5Q434.5 826 436 826ZM471.5 830.5Q468.5 830.5 465.5 829Q463 827.5 461.5 825Q460 822.5 460 818.5Q460 815 461.5 812.5Q463 809.5 465.5 808.5Q468 807 470.5 807Q474 807 476 808Q478 809.5 479 812Q480 814.5 480 817.5Q480 818.5 480 819Q480 819.5 479.5 820.5H464V816.5H475.5Q475.5 814 474 812.5Q473 811 471 811Q469.5 811 468.5 811.5Q467 812.5 466.5 814Q465.5 815.5 465.5 818.5Q465.5 821.5 466.5 823Q467.5 824.5 469 825.5Q470.5 826.5 472 826.5Q473.5 826.5 475 826Q476 825.5 477.5 825L479 828Q477.5 829.5 475.5 830Q473.5 830.5 471.5 830.5ZM485 830V807.5H489.5L490 810.5H490Q491.5 809 493.5 808Q495 807 497.5 807Q501 807 502.5 809Q504.5 811.5 504.5 816V830H499V816.5Q499 813.5 498 812.5Q497.5 811.5 495.5 811.5Q494 811.5 493 812Q492 813 490.5 814V830ZM520 830V807.5H525.5V830ZM522.5 803.5Q521.5 803.5 520.5 802.5Q519.5 802 519.5 800.5Q519.5 799 520.5 798Q521.5 797.5 522.5 797.5Q524 797.5 525 798Q526 799 526 800.5Q526 802 525 802.5Q524 803.5 522.5 803.5ZM532 830V807.5H536.5L537 810.5H537Q538.5 809 540.5 808Q542 807 544.5 807Q548 807 549.5 809Q551.5 811.5 551.5 816V830H546V816.5Q546 813.5 545 812.5Q544.5 811.5 542.5 811.5Q541 811.5 540 812Q539 813 537.5 814V830ZM563 830 555 807.5H560.5L564 819Q564.5 821 565 822.5Q565.5 824 566 826H566Q566.5 824 567 822.5Q567.5 821 568 819L571.5 807.5H576.5L569 830ZM590.5 830.5Q587 830.5 584.5 829Q582 827.5 580.5 825Q579 822.5 579 818.5Q579 815 580.5 812.5Q582 809.5 584.5 808.5Q587 807 589.5 807Q592.5 807 594.5 808Q597 809.5 598 812Q599 814.5 599 817.5Q599 818.5 599 819Q598.5 819.5 598.5 820.5H583V816.5H594Q594 814 593 812.5Q592 811 589.5 811Q588.5 811 587 811.5Q586 812.5 585 814Q584.5 815.5 584.5 818.5Q584.5 821.5 585 823Q586 824.5 587.5 825.5Q589 826.5 591 826.5Q592.5 826.5 593.5 826Q595 825.5 596 825L598 828Q596.5 829.5 594.5 830Q592.5 830.5 590.5 830.5ZM610 830.5Q608 830.5 605.5 829.5Q603.5 829 601.5 827L604 824Q605.5 825.5 607 826Q608.5 826.5 610.5 826.5Q612 826.5 613 826Q614 825 614 824Q614 823 613.5 822.5Q612.5 821.5 611.5 821Q610.5 820.5 609 820Q607.5 819.5 606 819Q604.5 818 604 816.5Q603 815.5 603 813.5Q603 810.5 605 808.5Q607.5 807 611 807Q613.5 807 615.5 807.5Q617.5 808.5 618.5 809.5L616.5 812.5Q615 811.5 614 811.5Q612.5 811 611.5 811Q609.5 811 608.5 811.5Q608 812.5 608 813.5Q608 814 608.5 815Q609 815.5 610 816Q611 816 612.5 816.5Q614 817.5 615.5 818Q617 819 618 820.5Q619 821.5 619 823.5Q619 825.5 618 827Q617 828.5 615 829.5Q613 830.5 610 830.5ZM631.5 830.5Q628 830.5 626 828Q624.5 826 624.5 822.5V811.5H621.5V807.5L625 807.5L625.5 800.5H630V807.5H635.5V811.5H630V822.5Q630 824 630.5 825Q631.5 826 633 826Q633.5 826 634 826Q635 826 635.5 826L636.5 829.5Q635.5 830 634.5 830Q633 830.5 631.5 830.5ZM640.5 830V807.5H645.5V830ZM643 803.5Q641.5 803.5 640.5 802.5Q640 802 640 800.5Q640 799 640.5 798Q641.5 797.5 643 797.5Q644.5 797.5 645.5 798Q646 799 646 800.5Q646 802 645.5 802.5Q644.5 803.5 643 803.5ZM660.5 840Q657.5 840 655.5 839.5Q653.5 838.5 652 837.5Q651 836 651 834Q651 832.5 651.5 831.5Q652.5 830 654 829.5V829Q653.5 828.5 652.5 827.5Q652 826.5 652 825.5Q652 824 653 823Q653.5 822 654.5 821V821Q653.5 820 652.5 818.5Q651.5 817 651.5 815Q651.5 812.5 653 810.5Q654 808.5 656 808Q658 807 660.5 807Q661.5 807 662.5 807Q663 807 664 807.5H672V811.5H667.5V811.5Q668.5 812 668.5 813Q669 814 669 815Q669 817.5 668 819.5Q667 821 665 822Q663 823 660.5 823Q660 823 659 822.5Q658 822.5 657.5 822Q657 822.5 656.5 823Q656.5 823.5 656.5 824.5Q656.5 825.5 657 826Q658 826.5 660 826.5H664Q668 826.5 670 828Q672.5 829 672.5 832Q672.5 834 671 836Q669.5 838 666.5 839Q664 840 660.5 840ZM660.5 819.5Q661.5 819.5 662.5 819Q663.5 818.5 664 817.5Q664.5 816.5 664.5 815Q664.5 813 663.5 811.5Q662 810.5 660.5 810.5Q659 810.5 657.5 811.5Q656.5 813 656.5 815Q656.5 816.5 657 817.5Q657.5 818.5 658.5 819Q659.5 819.5 660.5 819.5ZM661 836.5Q663 836.5 664.5 836Q665.5 835.5 666.5 834.5Q667 834 667 833Q667 831.5 666 831Q665 830.5 663 830.5H660Q659 830.5 658.5 830.5Q657.5 830.5 657 830.5Q656 831 655.5 831.5Q655.5 832.5 655.5 833.5Q655.5 835 657 835.5Q658.5 836.5 661 836.5ZM682 830.5Q680 830.5 678.5 829.5Q677 829 676 827.5Q675 826 675 824Q675 820 678.5 818Q681.5 816 688.5 815.5Q688.5 814.5 688 813.5Q687.5 812.5 686.5 812Q686 811 684.5 811Q682.5 811 681 812Q679.5 812.5 678 813.5L676 810Q677 809 678.5 808.5Q680 807.5 682 807.5Q683.5 807 685.5 807Q688 807 690 808Q692 809 693 811.5Q693.5 813.5 693.5 816.5V830H689.5L689 827.5H689Q687 829 685.5 829.5Q684 830.5 682 830.5ZM683.5 826Q685 826 686 825.5Q687 825 688.5 824V819Q685.5 819.5 683.5 820Q681.5 820.5 681 821.5Q680 822.5 680 823.5Q680 825 681 825.5Q682 826 683.5 826ZM709.5 830.5Q706.5 830.5 704 829Q701.5 827.5 700 825Q698.5 822.5 698.5 818.5Q698.5 815 700 812.5Q701.5 809.5 704.5 808.5Q707 807 710 807Q712 807 713.5 807.5Q715.5 808.5 716.5 809.5L714 812.5Q713.5 812 712.5 811.5Q711.5 811 710 811Q708.5 811 707 812Q705.5 813 705 815Q704 816.5 704 818.5Q704 821 705 822.5Q705.5 824.5 707 825.5Q708.5 826 710 826Q711.5 826 712.5 825.5Q714 825 714.5 824.5L717 827.5Q715.5 829 713.5 830Q711.5 830.5 709.5 830.5ZM721.5 830V807.5H726.5V830ZM724 803.5Q722.5 803.5 721.5 802.5Q721 802 721 800.5Q721 799 721.5 798Q722.5 797.5 724 797.5Q725.5 797.5 726 798Q727 799 727 800.5Q727 802 726 802.5Q725.5 803.5 724 803.5ZM742.5 830.5Q740 830.5 737.5 829Q735 827.5 733.5 825Q732 822.5 732 818.5Q732 815 733.5 812.5Q735 809.5 737.5 808.5Q740 807 742.5 807Q745.5 807 748 808.5Q750.5 809.5 752 812.5Q753.5 815 753.5 818.5Q753.5 822.5 752 825Q750.5 827.5 748 829Q745.5 830.5 742.5 830.5ZM742.5 826Q744.5 826 745.5 825.5Q746.5 824.5 747.5 822.5Q748 821 748 818.5Q748 816.5 747.5 815Q746.5 813 745.5 812Q744.5 811 742.5 811Q741 811 740 812Q738.5 813 738 815Q737.5 816.5 737.5 818.5Q737.5 821 738 822.5Q738.5 824.5 740 825.5Q741 826 742.5 826ZM739 804 744.5 796H750L750.5 796.5L743 804ZM758.5 830V807.5H763L763.5 810.5H763.5Q765 809 767 808Q768.5 807 771 807Q774.5 807 776 809Q778 811.5 778 816V830H772.5V816.5Q772.5 813.5 772 812.5Q771 811.5 769 811.5Q767.5 811.5 766.5 812Q765.5 813 764 814V830Z'/%3E%3Cpath fill='%234a5866' d='M407.5 886.5Q404.5 886.5 402 885Q399.5 883.5 398 881Q396.5 878.5 396.5 874.5Q396.5 871 398 868.5Q399.5 865.5 402.5 864.5Q405 863 408 863Q410 863 411.5 863.5Q413.5 864.5 414.5 865.5L412 868.5Q411.5 868 410.5 867.5Q409.5 867 408 867Q406.5 867 405 868Q403.5 869 403 871Q402 872.5 402 874.5Q402 877 403 878.5Q403.5 880.5 405 881.5Q406.5 882 408 882Q409.5 882 410.5 881.5Q412 881 412.5 880.5L415 883.5Q413.5 885 411.5 886Q409.5 886.5 407.5 886.5ZM426 886.5Q422.5 886.5 420.5 884Q419 882 419 877.5V863.5H424.5V877Q424.5 879.5 425 881Q426 882 428 882Q429.5 882 430.5 881.5Q431.5 880.5 433 879V863.5H438V886H434L433.5 882.5H433.5Q432 884.5 430 885.5Q428.5 886.5 426 886.5ZM450.5 886.5Q448.5 886.5 447 885.5Q445.5 885 444.5 883.5Q443.5 882 443.5 880Q443.5 876 447 874Q450 872 457 871.5Q457 870.5 456.5 869.5Q456 868.5 455.5 868Q454.5 867 453 867Q451 867 449.5 868Q448 868.5 446.5 869.5L444.5 866Q446 865 447.5 864.5Q449 863.5 450.5 863.5Q452 863 454 863Q456.5 863 458.5 864Q460.5 865 461.5 867.5Q462.5 869.5 462.5 872.5V886H458L457.5 883.5H457.5Q456 885 454 885.5Q452.5 886.5 450.5 886.5ZM452 882Q453.5 882 454.5 881.5Q455.5 881 457 880V875Q454 875.5 452 876Q450.5 876.5 449.5 877.5Q449 878.5 449 879.5Q449 881 449.5 881.5Q450.5 882 452 882ZM474 886.5Q472 886.5 471 885.5Q469.5 885 469 883.5Q468.5 882 468.5 880V853.5H474V880.5Q474 881.5 474.5 882Q474.5 882 475 882Q475.5 882 475.5 882Q475.5 882 476 882L476.5 886Q476 886 475.5 886.5Q474.5 886.5 474 886.5ZM481 886V863.5H486.5V886ZM483.5 859.5Q482.5 859.5 481.5 858.5Q480.5 858 480.5 856.5Q480.5 855 481.5 854Q482.5 853.5 483.5 853.5Q485 853.5 486 854Q487 855 487 856.5Q487 858 486 858.5Q485 859.5 483.5 859.5ZM501 886.5Q497 886.5 495.5 884Q494 882 494 878.5V867.5H490.5V863.5L494 863.5L495 856.5H499.5V863.5H505V867.5H499.5V878.5Q499.5 880 500 881Q501 882 502.5 882Q503 882 503.5 882Q504 882 505 882L506 885.5Q505 886 503.5 886Q502.5 886.5 501 886.5ZM515 886.5Q513 886.5 511.5 885.5Q510 885 509.5 883.5Q508.5 882 508.5 880Q508.5 876 511.5 874Q515 872 522 871.5Q522 870.5 521.5 869.5Q521 868.5 520 868Q519 867 517.5 867Q516 867 514.5 868Q513 868.5 511.5 869.5L509.5 866Q510.5 865 512 864.5Q513.5 863.5 515.5 863.5Q517 863 518.5 863Q521.5 863 523.5 864Q525.5 865 526 867.5Q527 869.5 527 872.5V886H523L522.5 883.5H522Q520.5 885 519 885.5Q517 886.5 515 886.5ZM517 882Q518.5 882 519.5 881.5Q520.5 881 522 880V875Q519 875.5 517 876Q515 876.5 514.5 877.5Q513.5 878.5 513.5 879.5Q513.5 881 514.5 881.5Q515.5 882 517 882ZM541.5 886.5Q537.5 886.5 536 884Q534.5 882 534.5 878.5V867.5H531V863.5L534.5 863.5L535 856.5H539.5V863.5H545.5V867.5H539.5V878.5Q539.5 880 540.5 881Q541 882 543 882Q543.5 882 544 882Q544.5 882 545 882L546 885.5Q545 886 544 886Q543 886.5 541.5 886.5ZM550 886V863.5H555.5V886ZM552.5 859.5Q551.5 859.5 550.5 858.5Q549.5 858 549.5 856.5Q549.5 855 550.5 854Q551.5 853.5 552.5 853.5Q554 853.5 555 854Q556 855 556 856.5Q556 858 555 858.5Q554 859.5 552.5 859.5ZM567 886 559.5 863.5H564.5L568.5 875Q569 877 569.5 878.5Q569.5 880 570 882H570.5Q571 880 571.5 878.5Q572 877 572.5 875L576 863.5H581L573.5 886ZM590.5 886.5Q588.5 886.5 587 885.5Q585.5 885 584.5 883.5Q583.5 882 583.5 880Q583.5 876 587 874Q590 872 597 871.5Q597 870.5 596.5 869.5Q596 868.5 595.5 868Q594.5 867 593 867Q591 867 589.5 868Q588 868.5 586.5 869.5L584.5 866Q586 865 587.5 864.5Q589 863.5 590.5 863.5Q592 863 594 863Q596.5 863 598.5 864Q600.5 865 601.5 867.5Q602.5 869.5 602.5 872.5V886H598L597.5 883.5H597.5Q596 885 594 885.5Q592.5 886.5 590.5 886.5ZM592 882Q593.5 882 594.5 881.5Q596 881 597 880V875Q594 875.5 592 876Q590.5 876.5 589.5 877.5Q589 878.5 589 879.5Q589 881 589.5 881.5Q590.5 882 592 882Z'/%3E%3C/svg%3E" alt="Investigium Lab · Consultoría en investigación cualitativa" width="1000" height="1000"></figure><details class="mentoria"><summary>Mentorías y consultorías</summary><div class="ment-ops"><a href="https://wa.me/573115376326?text=Hola%20Elver%2C%20me%20interesa%20una%20mentor%C3%ADa%20o%20consultor%C3%ADa%20de%20investigaci%C3%B3n." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-5A8 8 0 1 1 21 12z"/><path d="M8.5 10.5h7M8.5 13.5h4.5"/></svg>WhatsApp 311 537 6326</a><a href="mailto:investigium.lab@gmail.com?subject=Mentor%C3%ADa%20o%20consultor%C3%ADa%20de%20investigaci%C3%B3n"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>investigium.lab@gmail.com</a></div></details></div>
@@ -619,6 +638,7 @@ html body .portada .sub,html body .reflexion{max-width:74ch}
     <li><a href="#informe"><span class="n">2.8</span>Matriz de coherencia</a></li>
     <li><a href="#mapa"><span class="n">4</span>Mapa del proyecto</a></li>
     <li><a href="#cronograma"><span class="n">5</span>Cronograma</a></li>
+    <li><a href="#presupuesto"><span class="n">5</span>Presupuesto</a></li>
     <li><a href="#patrones"><span class="n">·</span>Mejorar un prompt</a></li>
     <li><a href="#errores"><span class="n">·</span>Errores comunes</a></li>
     <li><a href="#glosario"><span class="n">·</span>Glosario</a></li>
@@ -1000,6 +1020,28 @@ Mis decisiones: [pegue el material de las fichas 1 a 6]</pre><p class="pega"><sp
   </div>
   <div class="gantt-wrap" id="gantt" tabindex="0" role="region" aria-label="Diagrama de Gantt del cronograma"></div>
   <p class="note">Toque una casilla del mes para mover el inicio o el final de la barra. Abra cada actividad para escribir el producto, el indicador y el medio de verificación, como en el marco lógico de MinCiencias. Revise siempre los términos de referencia de la convocatoria o del reglamento de su programa: los plazos y campos cambian entre convocatorias.</p>
+
+  <p class="sig-ruta">Cronograma listo. <a href="#presupuesto">Siguiente: el presupuesto del proyecto →</a></p>
+</section>
+
+<section id="presupuesto">
+  <h2><span class="n">Paso 5 · Presupuesto</span>Presupuesto del proyecto</h2>
+  <p>Una tabla de presupuesto con los rubros que suelen pedir las convocatorias de MinCiencias: cada ítem tiene un rubro, una descripción, una justificación, el objetivo específico al que aporta, la cantidad, el valor unitario y la fuente de financiación. El consolidado suma por rubro lo que pone la convocatoria y lo que aportan las contrapartidas, en efectivo o en especie.</p>
+  <div class="work crono-conf">
+    <div class="row2">
+      <div class="field"><label for="prEntidad">Entidad o convocatoria (opcional)</label><input type="text" id="prEntidad" placeholder="Ej.: Convocatoria interna de investigación"></div>
+    </div>
+    <div class="actions">
+      <button class="btn primary" type="button" id="prBase">Proponer rubros base</button>
+      <button class="btn" type="button" id="prAgregar">Agregar rubro</button>
+      <button class="btn" type="button" id="prCsv">Descargar en Excel (CSV)</button>
+      <button class="btn" type="button" id="prDocx">Descargar en Word</button>
+      <span class="status" id="prEstado" role="status"></span>
+    </div>
+    <p class="pr-resumen" id="prResumen" aria-live="polite"></p>
+  </div>
+  <div id="presu" role="region" aria-label="Rubros del presupuesto"></div>
+  <p class="note">El personal se calcula por meses (cantidad = meses de dedicación; valor unitario = honorario o salario mensual). Si un ítem tiene varias fuentes, duplíquelo y reparta el valor. Revise siempre los términos de referencia: los rubros financiables, los topes y el porcentaje de contrapartida cambian entre convocatorias y programas.</p>
 
   <p class="sig-ruta">Paso 5 de su recorrido terminado. <a href="https://investigium.github.io/ruta-investigacion-ia/#engranaje">Siguiente paso: armar el resumen del proyecto en la Ruta →</a></p>
 </section>
@@ -1558,6 +1600,123 @@ function cIniciar(){
   $("#crDocx").addEventListener("click",()=>{if(!C.acts.length){$("#crEstado").textContent="Primero agregue actividades.";return}docxCrono()});
   cRender();
 }
+/* ===== PRESUPUESTO ===== */
+const KPR="libro-presupuesto-v1";
+const RUBROS=[
+ ["Personal","Talento humano: investigadores, asistentes, auxiliares. Cantidad = meses; valor unitario = honorario o salario mensual."],
+ ["Equipos","Compra o alquiler de equipos necesarios para el proyecto (grabadoras, cámaras, computadores)."],
+ ["Software","Licencias de software especializado (análisis cualitativo, estadística, gestión de referencias)."],
+ ["Materiales e insumos","Papelería, insumos de laboratorio o de campo, materiales para talleres."],
+ ["Salidas de campo","Transporte, alojamiento y alimentación para recoger datos fuera de la sede."],
+ ["Servicios técnicos","Transcripción, traducción, análisis de laboratorio, diseño, servicios tecnológicos contratados."],
+ ["Viajes y movilidad","Asistencia a eventos académicos, pasantías o estancias de investigación."],
+ ["Material bibliográfico","Libros, bases de datos y suscripciones que el proyecto requiere."],
+ ["Publicaciones y divulgación","Costos de publicación, corrección de estilo, eventos de socialización y apropiación social."],
+ ["Propiedad intelectual","Registro de software, derechos de autor, patentes."],
+ ["Capacitación","Cursos o formación específica para el equipo del proyecto."],
+ ["Administración y seguimiento","Gastos de operación o administración, cuando la convocatoria los permite."]
+];
+const FUENTES=[["fin","Financiado por la convocatoria"],["cef","Contrapartida en efectivo"],["ces","Contrapartida en especie"]];
+let PR=null;
+function pLeer(){try{PR=JSON.parse(localStorage.getItem(KPR)||"null")}catch(_){PR=null}
+  if(!PR||!Array.isArray(PR.items))PR={entidad:"",items:[]}}
+function pGuardar(){try{localStorage.setItem(KPR,JSON.stringify(PR))}catch(_){}}
+const pesos=n=>"$ "+Math.round(+n||0).toLocaleString("es-CO");
+const pTotal=it=>(+it.cant||0)*(+it.vu||0);
+function pConsolidado(){const filas=RUBROS.map(([r])=>{const f={rubro:r,fin:0,cef:0,ces:0};PR.items.filter(i=>i.rubro===r).forEach(i=>{f[i.fuente||"fin"]+=pTotal(i)});f.total=f.fin+f.cef+f.ces;return f}).filter(f=>f.total>0);
+  const t={rubro:"Total",fin:0,cef:0,ces:0,total:0};filas.forEach(f=>{["fin","cef","ces","total"].forEach(k=>t[k]+=f[k])});return {filas,t}}
+function pOE(i){const o=objetivos().find(x=>x.i===i);return i<0?"General":"OE"+(i+1)+(o?": "+o.t:"")}
+function pRender(){
+  const box=$("#presu");if(!box)return;
+  const obs=objetivos();
+  if(!PR.items.length){box.innerHTML='<p class="gantt-vacio">Todavía no hay rubros. Use «Proponer rubros base» para empezar con los más comunes o agregue uno por uno.</p>'}
+  else{
+    let h='<div class="pr-lista">';
+    PR.items.forEach((it,i)=>{const desc=RUBROS.find(r=>r[0]===it.rubro);
+      h+=`<details class="pr-item" data-i="${i}"><summary><span class="pr-r">${esc(it.rubro)}</span><span class="pr-d">${esc(corto(it.desc||"Sin descripción",70))}</span><span class="pr-v">${pesos(pTotal(it))}</span><span class="pr-f">${esc((FUENTES.find(f=>f[0]===it.fuente)||FUENTES[0])[1])}</span></summary>
+      <div class="ga-form">
+        <div class="row2"><div class="field"><label>Rubro</label><select data-p="rubro">${RUBROS.map(([r])=>`<option${r===it.rubro?" selected":""}>${esc(r)}</option>`).join("")}</select></div>
+        <div class="field"><label>Objetivo específico al que aporta</label><select data-p="oe"><option value="-1">General</option>${obs.map(o=>`<option value="${o.i}"${o.i===it.oe?" selected":""}>OE${o.i+1}: ${esc(corto(o.t,60))}</option>`).join("")}</select></div></div>
+        <p class="pr-ayuda">${esc(desc?desc[1]:"")}</p>
+        <div class="field"><label>Descripción</label><input type="text" data-p="desc" value="${esc(it.desc)}" placeholder="Qué se compra, contrata o paga"></div>
+        <div class="field"><label>Justificación</label><input type="text" data-p="just" value="${esc(it.just)}" placeholder="Por qué el proyecto lo necesita"></div>
+        <div class="row3"><div class="field"><label>Cantidad</label><input type="number" min="0" step="any" data-p="cant" value="${+it.cant||0}"></div>
+        <div class="field"><label>Valor unitario (COP)</label><input type="number" min="0" step="1000" data-p="vu" value="${+it.vu||0}"></div>
+        <div class="field"><label>Fuente</label><select data-p="fuente">${FUENTES.map(([k,t])=>`<option value="${k}"${k===it.fuente?" selected":""}>${t}</option>`).join("")}</select></div></div>
+        <p class="pr-sub">Total del ítem: <b>${pesos(pTotal(it))}</b></p>
+        <div class="actions"><button class="btn" type="button" data-dup="1">Duplicar</button><button class="btn" type="button" data-del="1">Eliminar</button></div>
+      </div></details>`});
+    h+='</div>';
+    const {filas,t}=pConsolidado();
+    h+=`<div class="pr-tabla-wrap"><table class="pr-tabla"><caption>Consolidado por rubro y fuente</caption><thead><tr><th scope="col">Rubro</th>${FUENTES.map(f=>`<th scope="col">${f[1]}</th>`).join("")}<th scope="col">Total</th><th scope="col">%</th></tr></thead><tbody>`+
+      filas.map(f=>`<tr><th scope="row">${esc(f.rubro)}</th>${FUENTES.map(([k])=>`<td>${pesos(f[k])}</td>`).join("")}<td><b>${pesos(f.total)}</b></td><td>${t.total?Math.round(f.total/t.total*100):0} %</td></tr>`).join("")+
+      `</tbody><tfoot><tr><th scope="row">Total</th>${FUENTES.map(([k])=>`<td>${pesos(t[k])}</td>`).join("")}<td><b>${pesos(t.total)}</b></td><td>100 %</td></tr></tfoot></table></div>`;
+    box.innerHTML=h;
+  }
+  const abiertos=PR._abiertos||[];abiertos.forEach(i=>{const d=box.querySelector(`.pr-item[data-i="${i}"]`);if(d)d.open=true});
+  box.querySelectorAll(".pr-item").forEach(d=>{const i=+d.dataset.i,it=PR.items[i];
+    d.addEventListener("toggle",()=>{PR._abiertos=[...box.querySelectorAll(".pr-item[open]")].map(x=>+x.dataset.i)});
+    d.querySelectorAll("[data-p]").forEach(el=>el.addEventListener("change",()=>{const k=el.dataset.p;let v=el.value;if(k==="cant"||k==="vu")v=Math.max(0,parseFloat(v)||0);if(k==="oe")v=parseInt(v,10);it[k]=v;pGuardar();pRender()}));
+    d.querySelector("[data-del]").addEventListener("click",()=>{const q=PR.items.splice(i,1)[0];PR._abiertos=[];pGuardar();pRender();const e=$("#prEstado");e.innerHTML=`Se eliminó «${esc(corto(q.desc||q.rubro,50))}». <button type="button" class="btn" id="prDeshacer">Deshacer</button>`;const b=$("#prDeshacer");b.addEventListener("click",()=>{PR.items.splice(i,0,q);pGuardar();pRender();e.textContent="Ítem restaurado."});b.focus()});
+    d.querySelector("[data-dup]").addEventListener("click",()=>{PR.items.splice(i+1,0,Object.assign({},it,{desc:(it.desc||"")+" (copia)"}));pGuardar();pRender()});
+  });
+  const t=pConsolidado().t;const r=$("#prResumen");if(r)r.textContent=PR.items.length?`Total del proyecto: ${pesos(t.total)} · Convocatoria: ${pesos(t.fin)} · Contrapartida: ${pesos(t.cef+t.ces)}`:"";
+}
+function pBase(){const meses=(C&&+C.meses)||12;const it=(rubro,desc,just,cant,fuente)=>({rubro,desc,just,oe:-1,cant,vu:0,fuente});
+  return [it("Personal","Investigador principal","Dirección y ejecución del proyecto",meses,"ces"),
+    it("Personal","Asistente de investigación","Apoyo en recolección y organización de datos",meses,"fin"),
+    it("Materiales e insumos","Materiales para talleres o instrumentos","Aplicación de técnicas de recolección",1,"fin"),
+    it("Salidas de campo","Transporte y alimentación en campo","Trabajo de campo con los participantes",1,"fin"),
+    it("Servicios técnicos","Transcripción de entrevistas","Preparación de los datos para el análisis",1,"fin"),
+    it("Material bibliográfico","Libros y bases de datos","Fundamentación teórica y metodológica",1,"cef"),
+    it("Publicaciones y divulgación","Socialización de resultados","Apropiación social del conocimiento",1,"fin")]}
+function pCsv(){
+  const q=v=>{let t=String(v??"");if(/^[=+\-@\t\r]/.test(t))t="'"+t;return '"'+t.replace(/"/g,'""')+'"'};
+  const L=[["Rubro","Descripción","Justificación","Objetivo específico","Cantidad","Valor unitario (COP)","Total (COP)","Fuente"].map(q).join(";")];
+  PR.items.forEach(it=>L.push([it.rubro,it.desc,it.just,pOE(it.oe),it.cant,Math.round(+it.vu||0),Math.round(pTotal(it)),(FUENTES.find(f=>f[0]===it.fuente)||FUENTES[0])[1]].map(q).join(";")));
+  L.push("");L.push(q("Consolidado por rubro"));
+  L.push(["Rubro",...FUENTES.map(f=>f[1]),"Total (COP)"].map(q).join(";"));
+  const {filas,t}=pConsolidado();[...filas,t].forEach(f=>L.push([f.rubro,...FUENTES.map(([k])=>Math.round(f[k])),Math.round(f.total)].map(q).join(";")));
+  L.push("");L.push(q("# "+LIC));
+  bajar(new Blob(["﻿"+L.join("\r\n")],{type:"text/csv;charset=utf-8"}),"Presupuesto_proyecto.csv");
+}
+async function pDocx(){
+  const e=$("#prEstado");e.textContent="Preparando el Word…";
+  const d=await libDocx2();if(!d){e.textContent="No se pudo cargar el generador de Word. Revise su conexión e intente de nuevo.";return}
+  const {Document,Packer,Paragraph,TextRun,HeadingLevel,Table,TableRow,TableCell,WidthType,ShadingType,Footer,PageOrientation,AlignmentType}=d;
+  const m=leer();
+  const P=(t,o={})=>new Paragraph({children:[new TextRun({text:String(t||""),...o})],spacing:{after:100}});
+  const cel=(t,o={})=>new TableCell({children:[new Paragraph({children:[new TextRun({text:String(t??""),size:16,bold:!!o.b})],alignment:o.r?AlignmentType.RIGHT:undefined})],shading:o.fill?{type:ShadingType.CLEAR,color:"auto",fill:o.fill}:undefined});
+  const H="DCE6F0";
+  const {filas,t}=pConsolidado();
+  const t1=[new TableRow({tableHeader:true,children:[cel("Rubro",{b:1,fill:H}),...FUENTES.map(f=>cel(f[1],{b:1,fill:H})),cel("Total",{b:1,fill:H})]}),
+    ...filas.map(f=>new TableRow({children:[cel(f.rubro),...FUENTES.map(([k])=>cel(pesos(f[k]),{r:1})),cel(pesos(f.total),{r:1,b:1})]})),
+    new TableRow({children:[cel("Total",{b:1,fill:"EEF2F6"}),...FUENTES.map(([k])=>cel(pesos(t[k]),{r:1,b:1,fill:"EEF2F6"})),cel(pesos(t.total),{r:1,b:1,fill:"EEF2F6"})]})];
+  const t2=[new TableRow({tableHeader:true,children:["Rubro","Descripción","Justificación","Objetivo","Cant.","Valor unitario","Total","Fuente"].map(x=>cel(x,{b:1,fill:H}))}),
+    ...PR.items.map(it=>new TableRow({children:[cel(it.rubro),cel(it.desc),cel(it.just),cel(it.oe<0?"General":"OE"+(it.oe+1)),cel(it.cant,{r:1}),cel(pesos(it.vu),{r:1}),cel(pesos(pTotal(it)),{r:1}),cel((FUENTES.find(f=>f[0]===it.fuente)||FUENTES[0])[1])]}))];
+  const doc=new Document({sections:[{properties:{page:{size:{orientation:PageOrientation.LANDSCAPE},margin:{top:900,bottom:900,left:900,right:900}}},headers:wmHeader(d),footers:{default:new Footer({children:[new Paragraph({children:[new TextRun({text:LIC,size:14,color:"6B7785"})]})]})},children:[
+    new Paragraph({text:"Presupuesto del proyecto",heading:HeadingLevel.HEADING_1}),
+    P(m.titulo||"Proyecto sin título",{italics:true}),
+    P(`${m.nombre?"Estudiante: "+m.nombre+" · ":""}${PR.entidad?"Entidad o convocatoria: "+PR.entidad+" · ":""}Valores en pesos colombianos (COP)`),
+    new Paragraph({text:"Consolidado por rubro y fuente de financiación",heading:HeadingLevel.HEADING_2}),
+    new Table({rows:t1,width:{size:100,type:WidthType.PERCENTAGE}}),P(""),
+    new Paragraph({text:"Detalle y justificación de los rubros",heading:HeadingLevel.HEADING_2}),
+    new Table({rows:t2,width:{size:100,type:WidthType.PERCENTAGE}}),P(""),
+    P("Rubros inspirados en los formatos de presupuesto de las convocatorias de MinCiencias. Los rubros financiables, los topes y los porcentajes de contrapartida cambian entre convocatorias: verifíquelos en los términos de referencia.",{size:16,color:"6B7785"})
+  ]}]});
+  bajar(await Packer.toBlob(doc),"Presupuesto_proyecto.docx");e.textContent="Word descargado.";
+}
+function pIniciar(){
+  if(!$("#presu"))return;pLeer();
+  const ent=$("#prEntidad");ent.value=PR.entidad||"";ent.addEventListener("change",()=>{PR.entidad=ent.value;pGuardar()});
+  $("#prBase").addEventListener("click",ev=>{const b=ev.currentTarget;if(PR.items.length&&!b.dataset.armed){b.dataset.armed="1";b.textContent="Confirmar: reemplazar mis rubros";$("#prEstado").textContent="Ya tiene rubros. La propuesta los reemplaza.";setTimeout(()=>{delete b.dataset.armed;b.textContent="Proponer rubros base"},8000);return}
+    delete b.dataset.armed;b.textContent="Proponer rubros base";PR.items=pBase();PR._abiertos=[];pGuardar();pRender();$("#prEstado").textContent="Rubros base creados. Escriba los valores unitarios y ajuste las fuentes."});
+  $("#prAgregar").addEventListener("click",()=>{PR.items.push({rubro:RUBROS[0][0],desc:"",just:"",oe:-1,cant:1,vu:0,fuente:"fin"});PR._abiertos=[PR.items.length-1];pGuardar();pRender();const d=$(`#presu .pr-item[data-i="${PR.items.length-1}"]`);if(d)d.querySelector("select").focus()});
+  $("#prCsv").addEventListener("click",()=>{if(!PR.items.length){$("#prEstado").textContent="Primero agregue rubros.";return}pCsv();$("#prEstado").textContent="Archivo descargado. Ábralo en Excel."});
+  $("#prDocx").addEventListener("click",()=>{if(!PR.items.length){$("#prEstado").textContent="Primero agregue rubros.";return}pDocx()});
+  pRender();
+}
+
 
 /* ===== Modo app: una ficha por pantalla ===== */
 function modoApp(){
@@ -1604,7 +1763,7 @@ function modoApp(){
 }
 
 function iniciar(){
-  cIniciar();
+  cIniciar();pIniciar();
   const b=id=>document.getElementById(id);
   if(b("mapaReordenar")){
     b("mapaReordenar").addEventListener("click",()=>abrirMapa(true));
@@ -1622,7 +1781,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 <script>
 /* ---------- Respaldo del Libro ---------- */
 (function(){
-  const KEY="libro-prompts-matriz-v1",KC="libro-cronograma-v1",KP="libro-mapa-pos-v1";
+  const KEY="libro-prompts-matriz-v1",KC="libro-cronograma-v1",KP="libro-mapa-pos-v1",KPR="libro-presupuesto-v1";
   const get=k=>{try{return JSON.parse(localStorage.getItem(k)||"null")}catch(_){return null}};
   const txt=(v,n)=>typeof v==="string"?v.slice(0,n||20000):"";
   const ent=(v,a,b,d)=>{v=parseInt(v,10);return Number.isFinite(v)&&v>=a&&v<=b?v:d};
@@ -1637,16 +1796,19 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
     if(c&&typeof c==="object"&&Array.isArray(c.acts)){const meses=[6,12,18,24,36,48].includes(+c.meses)?+c.meses:12;
       C={inicio:/^\d{4}-\d{2}$/.test(c.inicio||"")?c.inicio:"",meses,resp:txt(c.resp,200),acts:c.acts.slice(0,200).filter(a=>a&&typeof a==="object").map(a=>{const ini=ent(a.ini,1,meses,1);return {oe:ent(a.oe,-1,19,-1),nombre:txt(a.nombre,300),resp:txt(a.resp,200),ini,dur:ent(a.dur,1,meses-ini+1,1),prod:txt(a.prod,500),ind:txt(a.ind,500),ver:txt(a.ver,500)}})}}
     let P=null;if(o.mapa&&typeof o.mapa==="object"&&!Array.isArray(o.mapa)){P={};Object.keys(o.mapa).slice(0,200).forEach(k=>{const v=o.mapa[k];if(/^[a-z]+\d*$/.test(k)&&Array.isArray(v)&&v.length===2&&v.every(Number.isFinite))P[k]=[Math.round(v[0]),Math.round(v[1])]})}
-    return {M,C,P};
+    let PR=null;const pr=o.presupuesto;const RB=["Personal","Equipos","Software","Materiales e insumos","Salidas de campo","Servicios técnicos","Viajes y movilidad","Material bibliográfico","Publicaciones y divulgación","Propiedad intelectual","Capacitación","Administración y seguimiento"];
+    const num=v=>{v=parseFloat(v);return Number.isFinite(v)&&v>=0&&v<1e13?v:0};
+    if(pr&&typeof pr==="object"&&Array.isArray(pr.items))PR={entidad:txt(pr.entidad,300),items:pr.items.slice(0,300).filter(i=>i&&typeof i==="object").map(i=>({rubro:RB.includes(i.rubro)?i.rubro:RB[0],desc:txt(i.desc,300),just:txt(i.just,500),oe:ent(i.oe,-1,19,-1),cant:num(i.cant),vu:num(i.vu),fuente:["fin","cef","ces"].includes(i.fuente)?i.fuente:"fin"}))};
+    return {M,C,P,PR};
   }
   document.querySelectorAll('[data-respaldo="bajar"]').forEach(b=>b.addEventListener("click",()=>{
-    const o={_tipo:"libro-prompts-respaldo",_version:1,_fecha:new Date().toISOString().slice(0,10),_licencia:"Libro de prompts. Procesos de investigación · © 2026 Elver Chaparro Cardozo · CC BY-NC-SA 4.0",matriz:get(KEY)||{},cronograma:get(KC),mapa:get(KP)};
+    const o={_tipo:"libro-prompts-respaldo",_version:1,_fecha:new Date().toISOString().slice(0,10),_licencia:"Libro de prompts. Procesos de investigación · © 2026 Elver Chaparro Cardozo · CC BY-NC-SA 4.0",matriz:get(KEY)||{},cronograma:get(KC),mapa:get(KP),presupuesto:get(KPR)};
     const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(o,null,1)],{type:"application/json"}));a.download="respaldo_libro_"+o._fecha+".json";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);
     const e=b.closest(".actions").querySelector('[data-respaldo="estado"]');if(e)e.textContent="Respaldo descargado."}));
   document.querySelectorAll('[data-respaldo="cargar"]').forEach(inp=>inp.addEventListener("change",async()=>{
     const f=inp.files[0];inp.value="";const e=inp.closest(".actions").querySelector('[data-respaldo="estado"]');if(!f)return;
     if(f.size>5e6){e.textContent="El archivo es demasiado grande para ser un respaldo del Libro.";return}
-    try{const r=limpiar(JSON.parse(await f.text()));localStorage.setItem(KEY,JSON.stringify(r.M));if(r.C)localStorage.setItem(KC,JSON.stringify(r.C));if(r.P)localStorage.setItem(KP,JSON.stringify(r.P));
+    try{const r=limpiar(JSON.parse(await f.text()));localStorage.setItem(KEY,JSON.stringify(r.M));if(r.C)localStorage.setItem(KC,JSON.stringify(r.C));if(r.P)localStorage.setItem(KP,JSON.stringify(r.P));if(r.PR)localStorage.setItem(KPR,JSON.stringify(r.PR));
       e.textContent="Respaldo cargado. Recargando…";try{sessionStorage.setItem("libro-ir",(document.querySelector("main>section.activa")||{}).id||"kit")}catch(_){}setTimeout(()=>location.reload(),400)}
     catch(_){e.textContent="El archivo no es un respaldo válido del Libro de prompts."}}));
 })();
@@ -1672,6 +1834,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
    {id:"ejemplo",k:["ejemplo","ejemplo resuelto","demostracion","ver funcionando","modelo"],t:"¿Hay un ejemplo resuelto?",r:"Sí. El tema es el uso de la IA en la escritura académica y sus efectos en los procesos creativos, con 13 estudios reales y sus DOI verificados. Abrirlo reemplaza lo que tenga escrito en ese navegador; descargue antes un respaldo.",l:[["ruta","rsl","Ejemplo de revisión"],["libro","que-es","Ejemplo de matriz"]]},
    {id:"mapa",k:["mapa","red","grafo","obsidian","mapa mental","conexiones","visualizar"],t:"¿Para qué sirve el mapa del proyecto?",r:"Muestra su matriz como una red: cada punto es un componente y cada línea una relación. Al tocar un punto ve su contenido y sus conexiones; los puntos con borde rojo están vacíos. Se descarga como imagen.",l:[["libro","mapa","Abrir el mapa"]]},
    {id:"cronograma",k:["cronograma","gantt","minciencias","actividades","meses","plan de trabajo","calendario"],t:"¿Cómo hago el cronograma?",r:"Pulse «Proponer actividades desde mi matriz»: se crean actividades por objetivo específico. Ajuste las barras tocando los meses y complete responsable, producto, indicador y medio de verificación. Se descarga en Excel y en Word.",l:[["libro","cronograma","Abrir el cronograma"]]},
+   {id:"presupuesto",k:["presupuesto","rubros","costos","contrapartida","financiacion","plata","valor"],t:"¿Cómo hago el presupuesto?",r:"Pulse «Proponer rubros base» para empezar con los rubros más comunes de las convocatorias de MinCiencias. Escriba la cantidad, el valor unitario y la fuente de cada ítem; el consolidado suma por rubro y por fuente. Se descarga en Excel y en Word.",l:[["libro","presupuesto","Abrir el presupuesto"]]},
    {id:"resumen",k:["resumen","brief","falta","una pagina","resumen del proyecto"],t:"¿Qué es el resumen del proyecto?",r:"Reúne su proyecto en una página para el director. Lo que aún no está escrito aparece como [FALTA]: esa es su lista de tareas. Se descarga en Word.",l:[["ruta","engranaje","Paso 6 · Resumen"]]},
    {id:"rubrica",k:["rubrica","autoevaluacion","jurado","coherencia vertical","coherencia horizontal","evaluar proyecto"],t:"¿Cómo evalúo mi proyecto?",r:"La rúbrica revisa la coherencia vertical (pregunta y objetivos), la horizontal (objetivos, técnicas y análisis) y la coherencia con el modelo y las categorías. Úsela antes de cada entrega.",l:[["ruta","rubrica","Paso 7 · Evaluación"]]},
    {id:"carpetas",k:["carpetas","organizar","archivos","casillas","sistema"],t:"¿Cómo organizo mis archivos?",r:"El sitio propone seis carpetas para el proyecto, de modo que usted, su director y la IA encuentren todo en el mismo lugar y cada paso lea lo que dejó el anterior.",l:[["ruta","sistema","Organizar los archivos"]]},
