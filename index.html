@@ -1558,8 +1558,10 @@ function csv(){
   const L=[cab.map(q).join(";")];
   filasExport().forEach(({oe,a})=>{const fin=a.ini+a.dur-1;L.push([oe,a.nombre,a.resp,a.ini,a.dur,fin,a.prod,a.ind,a.ver,...Array.from({length:M},(_,k)=>k+1>=a.ini&&k+1<=fin?"X":"")].map(q).join(";"))});
   L.push("");L.push(q("# "+LIC));
-  bajar(new Blob(["﻿"+L.join("\r\n")],{type:"text/csv;charset=utf-8"}),"Cronograma_proyecto.csv");
+  bajar(new Blob(["﻿"+L.join("\r\n")],{type:"text/csv;charset=utf-8"}),`Cronograma_proyecto_${fechaLocalISO()}.csv`);
 }
+function fechaLocalISO(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function fechaLarga(){return new Date().toLocaleDateString("es-CO",{year:"numeric",month:"long",day:"numeric"})}
 let dP=null;
 function libDocx2(){if(window.docx)return Promise.resolve(window.docx);if(dP)return dP;dP=(async()=>{for(const u of ["https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js","https://unpkg.com/docx@8.5.0/build/index.umd.js"]){try{await new Promise((ok,ko)=>{const sc=document.createElement("script");sc.src=u;sc.integrity="sha384-4xaIisuLEy2lo2HkB2C4rEf7v8jbTb2kuogX6TkuEt9feTWKBSFSOzsqNNbV+sKh";sc.crossOrigin="anonymous";sc.onload=ok;sc.onerror=ko;document.head.appendChild(sc)});if(window.docx)return window.docx}catch(e){}}dP=null;return null})();return dP}
 async function docxCrono(){
@@ -1576,7 +1578,7 @@ async function docxCrono(){
   const doc=new Document({sections:[{properties:{page:{size:{orientation:PageOrientation.LANDSCAPE},margin:{top:900,bottom:900,left:900,right:900}}},headers:wmHeader(d),footers:{default:new Footer({children:[new Paragraph({children:[new TextRun({text:LIC,size:14,color:"6B7785"})]})]})},children:[
     new Paragraph({text:"Cronograma de trabajo",heading:HeadingLevel.HEADING_1}),
     P(m.titulo||"Proyecto sin título",{italics:true}),
-    P(`${m.nombre?"Estudiante: "+m.nombre+" · ":""}Inicio: ${etMes(0)} · Duración: ${M} meses`),
+    P(`${m.nombre?"Estudiante: "+m.nombre+" · ":""}Inicio: ${etMes(0)} · Duración: ${M} meses · Fecha de descarga: ${fechaLarga()}`),
     new Paragraph({text:"Diagrama de Gantt",heading:HeadingLevel.HEADING_2}),
     new Table({rows:[cab,...filas],width:{size:100,type:WidthType.PERCENTAGE}}),
     P(""),
@@ -1586,7 +1588,7 @@ async function docxCrono(){
     P(""),
     P("Estructura inspirada en el cronograma y el marco lógico que piden las convocatorias de MinCiencias. Verifique los campos exigidos en los términos de referencia de la convocatoria o en el reglamento de su programa.",{size:16,color:"6B7785"})
   ]}]});
-  const blob=await Packer.toBlob(doc);bajar(blob,"Cronograma_proyecto.docx");e.textContent="Word descargado.";
+  const blob=await Packer.toBlob(doc);bajar(blob,`Cronograma_proyecto_${fechaLocalISO()}.docx`);e.textContent="Word descargado.";
 }
 function cIniciar(){
   if(!$("#gantt"))return;cLeer();
@@ -1678,7 +1680,7 @@ function pCsv(){
   L.push(["Rubro",...FUENTES.map(f=>f[1]),"Total (COP)"].map(q).join(";"));
   const {filas,t}=pConsolidado();[...filas,t].forEach(f=>L.push([f.rubro,...FUENTES.map(([k])=>Math.round(f[k])),Math.round(f.total)].map(q).join(";")));
   L.push("");L.push(q("# "+LIC));
-  bajar(new Blob(["﻿"+L.join("\r\n")],{type:"text/csv;charset=utf-8"}),"Presupuesto_proyecto.csv");
+  bajar(new Blob(["﻿"+L.join("\r\n")],{type:"text/csv;charset=utf-8"}),`Presupuesto_proyecto_${fechaLocalISO()}.csv`);
 }
 async function pDocx(){
   const e=$("#prEstado");e.textContent="Preparando el Word…";
@@ -1697,14 +1699,14 @@ async function pDocx(){
   const doc=new Document({sections:[{properties:{page:{size:{orientation:PageOrientation.LANDSCAPE},margin:{top:900,bottom:900,left:900,right:900}}},headers:wmHeader(d),footers:{default:new Footer({children:[new Paragraph({children:[new TextRun({text:LIC,size:14,color:"6B7785"})]})]})},children:[
     new Paragraph({text:"Presupuesto del proyecto",heading:HeadingLevel.HEADING_1}),
     P(m.titulo||"Proyecto sin título",{italics:true}),
-    P(`${m.nombre?"Estudiante: "+m.nombre+" · ":""}${PR.entidad?"Entidad o convocatoria: "+PR.entidad+" · ":""}Valores en pesos colombianos (COP)`),
+    P(`${m.nombre?"Estudiante: "+m.nombre+" · ":""}${PR.entidad?"Entidad o convocatoria: "+PR.entidad+" · ":""}Valores en pesos colombianos (COP) · Fecha de descarga: ${fechaLarga()}`),
     new Paragraph({text:"Consolidado por rubro y fuente de financiación",heading:HeadingLevel.HEADING_2}),
     new Table({rows:t1,width:{size:100,type:WidthType.PERCENTAGE}}),P(""),
     new Paragraph({text:"Detalle y justificación de los rubros",heading:HeadingLevel.HEADING_2}),
     new Table({rows:t2,width:{size:100,type:WidthType.PERCENTAGE}}),P(""),
     P("Rubros inspirados en los formatos de presupuesto de las convocatorias de MinCiencias. Los rubros financiables, los topes y los porcentajes de contrapartida cambian entre convocatorias: verifíquelos en los términos de referencia.",{size:16,color:"6B7785"})
   ]}]});
-  bajar(await Packer.toBlob(doc),"Presupuesto_proyecto.docx");e.textContent="Word descargado.";
+  bajar(await Packer.toBlob(doc),`Presupuesto_proyecto_${fechaLocalISO()}.docx`);e.textContent="Word descargado.";
 }
 function pIniciar(){
   if(!$("#presu"))return;pLeer();
@@ -1802,7 +1804,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
     return {M,C,P,PR};
   }
   document.querySelectorAll('[data-respaldo="bajar"]').forEach(b=>b.addEventListener("click",()=>{
-    const o={_tipo:"libro-prompts-respaldo",_version:1,_fecha:new Date().toISOString().slice(0,10),_licencia:"Libro de prompts. Procesos de investigación · © 2026 Elver Chaparro Cardozo · CC BY-NC-SA 4.0",matriz:get(KEY)||{},cronograma:get(KC),mapa:get(KP),presupuesto:get(KPR)};
+    const o={_tipo:"libro-prompts-respaldo",_version:1,_fecha:fechaLocalISO(),_licencia:"Libro de prompts. Procesos de investigación · © 2026 Elver Chaparro Cardozo · CC BY-NC-SA 4.0",matriz:get(KEY)||{},cronograma:get(KC),mapa:get(KP),presupuesto:get(KPR)};
     const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(o,null,1)],{type:"application/json"}));a.download="respaldo_libro_"+o._fecha+".json";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);
     const e=b.closest(".actions").querySelector('[data-respaldo="estado"]');if(e)e.textContent="Respaldo descargado."}));
   document.querySelectorAll('[data-respaldo="cargar"]').forEach(inp=>inp.addEventListener("change",async()=>{
