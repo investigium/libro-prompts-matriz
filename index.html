@@ -605,8 +605,8 @@ html body .portada .sub,html body .reflexion{max-width:74ch}
     <li><a href="#que-es"><b data-n="2">2</b> Matriz</a></li>
     <li><a href="https://investigium.github.io/ruta-investigacion-ia/#rsl"><b data-n="3">3</b> Literatura ↗</a></li>
     <li><a href="#mapa"><b data-n="4">4</b> Mapa</a></li>
-    <li><a href="#cronograma"><b data-n="5">5</b> Cronograma</a></li>
-    <li><a href="#presupuesto"><b data-n="5">5</b> Presupuesto</a></li>
+    <li><a href="#cronograma"><b data-n="5a">5a</b> Cronograma</a></li>
+    <li><a href="#presupuesto"><b data-n="5b">5b</b> Presupuesto</a></li>
     <li><a href="https://investigium.github.io/ruta-investigacion-ia/#engranaje"><b data-n="6">6</b> Resumen ↗</a></li>
     <li><a href="https://investigium.github.io/ruta-investigacion-ia/#rubrica"><b data-n="7">7</b> Evaluación ↗</a></li>
     <li class="ap"><a href="https://investigium.github.io/ruta-investigacion-ia/#sistema">Archivos ↗</a></li>
@@ -637,8 +637,8 @@ html body .portada .sub,html body .reflexion{max-width:74ch}
     <li><a href="#ficha7"><span class="n">2.7</span>Matriz final</a></li>
     <li><a href="#informe"><span class="n">2.8</span>Matriz de coherencia</a></li>
     <li><a href="#mapa"><span class="n">4</span>Mapa del proyecto</a></li>
-    <li><a href="#cronograma"><span class="n">5</span>Cronograma</a></li>
-    <li><a href="#presupuesto"><span class="n">5</span>Presupuesto</a></li>
+    <li><a href="#cronograma"><span class="n">5a</span>Cronograma</a></li>
+    <li><a href="#presupuesto"><span class="n">5b</span>Presupuesto</a></li>
     <li><a href="#patrones"><span class="n">·</span>Mejorar un prompt</a></li>
     <li><a href="#errores"><span class="n">·</span>Errores comunes</a></li>
     <li><a href="#glosario"><span class="n">·</span>Glosario</a></li>
@@ -1002,7 +1002,7 @@ Mis decisiones: [pegue el material de las fichas 1 a 6]</pre><p class="pega"><sp
 </section>
 
 <section id="cronograma">
-  <h2><span class="n">Paso 5 · Cronograma</span>Cronograma de trabajo</h2>
+  <h2><span class="n">Paso 5a · Cronograma</span>Cronograma de trabajo</h2>
   <p>Un diagrama de Gantt con la estructura que piden las convocatorias de MinCiencias: cada actividad se asocia a un objetivo específico, tiene un responsable, un mes de inicio, una duración en meses y un producto que se puede verificar. Use la propuesta automática como punto de partida y ajústela con su director.</p>
   <div class="work crono-conf">
     <div class="row3">
@@ -1025,7 +1025,7 @@ Mis decisiones: [pegue el material de las fichas 1 a 6]</pre><p class="pega"><sp
 </section>
 
 <section id="presupuesto">
-  <h2><span class="n">Paso 5 · Presupuesto</span>Presupuesto del proyecto</h2>
+  <h2><span class="n">Paso 5b · Presupuesto</span>Presupuesto del proyecto</h2>
   <p>Una tabla de presupuesto con los rubros que suelen pedir las convocatorias de MinCiencias: cada ítem tiene un rubro, una descripción, una justificación, el objetivo específico al que aporta, la cantidad, el valor unitario y la fuente de financiación. El consolidado suma por rubro lo que pone la convocatoria y lo que aportan las contrapartidas, en efectivo o en especie.</p>
   <div class="work crono-conf">
     <div class="row2">
@@ -2002,7 +2002,19 @@ try{
 .ayuda-manual h3{margin:16px 0 6px;font-size:1.05rem;color:#1f4e79}
 .ayuda-manual ul,.ayuda-manual ol{margin:6px 0 12px 20px;line-height:1.55}
 .ayuda-manual li{margin-bottom:4px}
+.voz-leyendo{outline:3px solid #1f4e79!important;outline-offset:4px;background:#eef5fc!important;border-radius:6px;transition:background .2s}
+.voz-mini[hidden]{display:none}
+.voz-mini{position:fixed;left:16px;bottom:16px;z-index:88;display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:#14202b;color:#fff;padding:10px 14px;border-radius:12px;box-shadow:0 10px 28px rgba(0,0,0,.28);max-width:calc(100vw - 32px);font-size:.88rem}
+.voz-mini button{font:inherit;font-weight:700;padding:6px 10px;border-radius:8px;border:1px solid #6fa3d2;background:#1f4e79;color:#fff;cursor:pointer}
+.voz-mini button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media(max-width:900px){body.app .voz-mini{bottom:calc(82px + env(safe-area-inset-bottom))}}
 </style>
+<div class="voz-mini" id="vozMini" hidden role="region" aria-label="Control de lectura en curso">
+  <span id="vozMiniTxt">Leyendo recorrido…</span>
+  <button type="button" id="vozMiniPausa">⏸ Pausar</button>
+  <button type="button" id="vozMiniStop">⏹ Detener</button>
+  <button type="button" id="vozMiniAyuda">Manual</button>
+</div>
 <div class="ayuda-modal" id="modalAyudaVoz" hidden>
   <div class="ayuda-caja" role="dialog" aria-modal="true" aria-labelledby="ayudaVozTit">
     <div class="ayuda-head">
@@ -2010,14 +2022,17 @@ try{
       <button type="button" class="btn btn-cerrar" id="cerrarAyudaVoz" aria-label="Cerrar manual de ayuda">Cerrar (Esc)</button>
     </div>
     <div class="ayuda-voz" role="region" aria-label="Controles de lectura por voz">
-      <p style="margin:0"><strong>Instructivo de voz para personas con discapacidad visual:</strong> puedes escuchar la guía de Matriz, Mapa, Cronograma y Presupuesto o leer la ficha activa. Compatible con NVDA, JAWS y VoiceOver.</p>
+      <p style="margin:0"><strong>Instructivo de voz en español latinoamericano:</strong> narra únicamente el contenido explicativo de cada ficha (sin leer botones ni símbolos) y desplaza la página automáticamente mientras avanza.</p>
       <div class="ayuda-controles">
         <button type="button" class="prim" id="vozLeerTodo">▶ Escuchar instructivo completo</button>
-        <button type="button" id="vozLeerPantalla">🔊 Leer ficha o sección actual</button>
+        <button type="button" id="vozLeerPantalla">🔊 Recorrer y leer esta ficha</button>
         <button type="button" id="vozPausar">⏸ Pausar</button>
         <button type="button" id="vozDetener">⏹ Detener</button>
         <label for="vozVel" style="font-size:.88rem;font-weight:600">Velocidad:
-          <select id="vozVel"><option value="0.85">0.85× Lento</option><option value="1" selected>1.0× Normal</option><option value="1.25">1.25× Rápido</option><option value="1.5">1.5× Muy rápido</option></select>
+          <select id="vozVel"><option value="0.88">0.88× Pausado</option><option value="0.98" selected>1.0× Natural</option><option value="1.15">1.15× Ágil</option><option value="1.35">1.35× Rápido</option></select>
+        </label>
+        <label for="vozSel" style="font-size:.88rem;font-weight:600">Voz:
+          <select id="vozSel"><option value="">Automática (español latinoamericano)</option></select>
         </label>
       </div>
       <p class="ayuda-estado" id="vozEstado" role="status" aria-live="polite">Voz lista. Atajo de teclado: Alt + H para abrir o cerrar este manual.</p>
@@ -2025,20 +2040,19 @@ try{
     <div class="ayuda-manual" id="ayudaManualTexto">
       <h3>1. Navegación por teclado y lector de pantalla</h3>
       <ul>
-        <li><strong>Abrir o cerrar este manual:</strong> presiona <strong>Alt + H</strong> en cualquier momento, o selecciona <em>Ayuda y voz</em> en la barra superior.</li>
-        <li><strong>Moverse entre fichas y campos:</strong> usa <strong>Tab</strong> y <strong>Shift + Tab</strong>; activa botones con <strong>Enter</strong> o <strong>Espacio</strong>.</li>
-        <li><strong>Cerrar ventanas o índices:</strong> presiona <strong>Escape</strong>.</li>
+        <li><strong>Abrir o cerrar este manual:</strong> presiona <strong>Alt + H</strong> en cualquier momento, o selecciona <em>Ayuda y voz</em> en la cabecera superior.</li>
+        <li><strong>Moverse entre fichas y campos:</strong> usa <strong>Tab</strong> y <strong>Shift + Tab</strong>; activa con <strong>Enter</strong> o <strong>Espacio</strong>; cierra con <strong>Escape</strong>.</li>
       </ul>
       <h3>2. Secciones de esta herramienta</h3>
       <ol>
-        <li><strong>Matriz de coherencia (Paso 2):</strong> fichas 2.0 a 2.8 para definir objeto, pregunta, objetivos, técnicas, población y análisis, con descarga en Word (.docx).</li>
-        <li><strong>Mapa del proyecto (Paso 4):</strong> flujograma accesible con Tab y Enter sobre cada componente para leer su texto y conexiones.</li>
-        <li><strong>Cronograma (Paso 5):</strong> actividades por objetivo específico, meses y descarga en Excel (.csv) y Word (.docx) con la fecha del día.</li>
-        <li><strong>Presupuesto MinCiencias (Paso 5):</strong> rubros financiables, contrapartidas, totales automáticos y descarga en Excel (.csv) y Word (.docx) con la fecha del día.</li>
+        <li><strong>Matriz de coherencia, Paso 2:</strong> fichas 2.0 a 2.8 para definir objeto, pregunta, objetivos, técnicas, población y análisis, con descarga en Word.</li>
+        <li><strong>Mapa del proyecto, Paso 4:</strong> flujograma accesible con Tab y Enter sobre cada componente.</li>
+        <li><strong>Cronograma, Paso 5a:</strong> actividades por objetivo específico, meses y descarga en Excel y Word con la fecha del día.</li>
+        <li><strong>Presupuesto MinCiencias, Paso 5b:</strong> rubros financiables, contrapartidas, totales automáticos y descarga en Excel y Word con la fecha del día.</li>
       </ol>
       <h3>3. Guardado local</h3>
       <ul>
-        <li>Tus avances se guardan automáticamente en este navegador. Usa <strong>Descargar respaldo (.json)</strong> para conservar una copia en tu computador.</li>
+        <li>Tus avances se guardan automáticamente en este navegador y puedes descargar un respaldo en JSON cuando lo necesites.</li>
       </ul>
     </div>
   </div>
@@ -2046,36 +2060,110 @@ try{
 <script>
 (function(){
   const btnAbrir=document.getElementById("abrirAyudaVoz"),modal=document.getElementById("modalAyudaVoz"),btnCerrar=document.getElementById("cerrarAyudaVoz");
-  const btnTodo=document.getElementById("vozLeerTodo"),btnPant=document.getElementById("vozLeerPantalla"),btnPausa=document.getElementById("vozPausar"),btnStop=document.getElementById("vozDetener"),selVel=document.getElementById("vozVel"),est=document.getElementById("vozEstado");
+  const btnTodo=document.getElementById("vozLeerTodo"),btnPant=document.getElementById("vozLeerPantalla"),btnPausa=document.getElementById("vozPausar"),btnStop=document.getElementById("vozDetener"),selVel=document.getElementById("vozVel"),selVoz=document.getElementById("vozSel"),est=document.getElementById("vozEstado");
+  const mini=document.getElementById("vozMini"),miniTxt=document.getElementById("vozMiniTxt"),miniPausa=document.getElementById("vozMiniPausa"),miniStop=document.getElementById("vozMiniStop"),miniAyuda=document.getElementById("vozMiniAyuda");
   if(!btnAbrir||!modal)return;
   const soporta="speechSynthesis" in window && typeof SpeechSynthesisUtterance!=="undefined";
-  let ultimoFoco=null;
-  function anunciar(t){est.textContent=t}
-  function detenerVoz(){if(soporta){window.speechSynthesis.cancel();btnPausa.textContent="⏸ Pausar"}}
-  function hablar(texto,etiqueta){
-    if(!soporta){anunciar("Tu navegador no incluye síntesis de voz automática; puedes recorrer el manual completo con tu lector de pantalla.");return}
-    window.speechSynthesis.cancel();
-    const u=new SpeechSynthesisUtterance(texto);
-    u.lang="es-CO";
-    u.rate=parseFloat(selVel.value)||1;
-    const voces=window.speechSynthesis.getVoices();
-    const vozEs=voces.find(v=>/^es/i.test(v.lang));
-    if(vozEs)u.voice=vozEs;
-    u.onstart=()=>anunciar("Reproduciendo: "+etiqueta);
-    u.onend=()=>{btnPausa.textContent="⏸ Pausar";anunciar("Lectura finalizada.")};
-    u.onerror=()=>anunciar("No se pudo reproducir la voz en este navegador.");
+  let ultimoFoco=null,cola=[],idx=0,activo=false,elActual=null;
+  function anunciar(t){est.textContent=t;miniTxt.textContent=t}
+  function limpiarMarca(){if(elActual){elActual.classList.remove("voz-leyendo");elActual=null}}
+  function puntajeVoz(v){
+    const l=(v.lang||"").toLowerCase(),n=(v.name||"").toLowerCase();
+    if(!l.startsWith("es"))return -999;
+    let p=0;
+    if(/es-(co|mx|419|us|ar|cl|pe|ve|ec)/.test(l))p+=60;
+    if(l==="es-es"||/spain|españa|jorge|m[oó]nica|marisol|conchita|enrique/.test(n))p-=100;
+    if(/natural|neural|online|google|enhanced|premium/.test(n))p+=35;
+    if(/paulina|sabina|dalia|salom[eé]|gonzalo|juan|diego|sof[ií]a|camila|paloma|valentina|ximena/.test(n))p+=25;
+    return p;
+  }
+  function poblarVoces(){
+    if(!soporta||!selVoz)return;
+    const vs=window.speechSynthesis.getVoices().filter(v=>/^es/i.test(v.lang)).sort((a,b)=>puntajeVoz(b)-puntajeVoz(a));
+    const prev=selVoz.value;
+    selVoz.innerHTML='<option value="">Automática (español latinoamericano)</option>'+vs.map(v=>`<option value="${v.name}">${v.name} (${v.lang})</option>`).join("");
+    if(prev&&vs.some(v=>v.name===prev))selVoz.value=prev;
+  }
+  if(soporta){poblarVoces();window.speechSynthesis.onvoiceschanged=poblarVoces}
+  function elegirVoz(){
+    if(!soporta)return null;
+    const vs=window.speechSynthesis.getVoices().filter(v=>/^es/i.test(v.lang));
+    if(selVoz&&selVoz.value){const m=vs.find(v=>v.name===selVoz.value);if(m)return m}
+    return vs.sort((a,b)=>puntajeVoz(b)-puntajeVoz(a))[0]||null;
+  }
+  function limpiarTexto(t){return String(t||"").replace(/[↗→←•|▶⏸⏹🔊]/g," ").replace(/\s+/g," ").trim()}
+  function extraerBloques(raiz){
+    if(!raiz)return[];
+    const res=[],vistos=new Set();
+    raiz.querySelectorAll("h1,h2,h3,p,li").forEach(el=>{
+      if(el.closest("button,.btn,.actions,.acc,nav,.barra-movil,.hoja,.ayuda-modal,.voz-mini,svg,pre,code,form,input,select,textarea,[hidden],.sr,.respaldo-libro"))return;
+      if(el.offsetParent===null&&getComputedStyle(el).position!=="fixed")return;
+      if(el.querySelector("h1,h2,h3,p,li"))return;
+      const clone=el.cloneNode(true);
+      clone.querySelectorAll("button,.btn,svg,.n,.hn").forEach(x=>x.remove());
+      const txt=limpiarTexto(clone.textContent);
+      if(txt.length<6||vistos.has(txt))return;
+      vistos.add(txt);
+      res.push({el,txt});
+    });
+    return res;
+  }
+  function detenerVoz(){
+    activo=false;cola=[];idx=0;limpiarMarca();mini.hidden=true;
+    if(soporta)window.speechSynthesis.cancel();
+    btnPausa.textContent="⏸ Pausar";miniPausa.textContent="⏸ Pausar";
+  }
+  function siguiente(conScroll){
+    if(!activo||idx>=cola.length){limpiarMarca();activo=false;mini.hidden=true;btnPausa.textContent="⏸ Pausar";miniPausa.textContent="⏸ Pausar";anunciar("Lectura finalizada.");return}
+    const item=cola[idx];
+    const u=new SpeechSynthesisUtterance(item.txt);
+    const v=elegirVoz();
+    if(v){u.voice=v;u.lang=v.lang}else{u.lang="es-CO"}
+    u.rate=parseFloat(selVel.value)||0.98;u.pitch=1;
+    u.onstart=()=>{
+      limpiarMarca();
+      if(item.el){
+        elActual=item.el;elActual.classList.add("voz-leyendo");
+        if(conScroll)elActual.scrollIntoView({behavior:"smooth",block:"center"});
+      }
+      anunciar(`Leyendo bloque ${idx+1} de ${cola.length}…`);
+    };
+    u.onend=()=>{if(!activo)return;idx++;siguiente(conScroll)};
+    u.onerror=()=>{if(!activo)return;idx++;siguiente(conScroll)};
     window.speechSynthesis.speak(u);
+  }
+  function iniciarCola(items,conScroll){
+    if(!soporta){anunciar("Tu navegador no incluye síntesis de voz automática; puedes recorrer el manual completo con tu lector de pantalla.");return}
+    if(!items.length){anunciar("No hay contenido explicativo visible para leer.");return}
+    detenerVoz();
+    cola=items;idx=0;activo=true;
+    if(conScroll){modal.hidden=true;btnAbrir.setAttribute("aria-expanded","false");mini.hidden=false}
+    siguiente(conScroll);
   }
   function abrir(){ultimoFoco=document.activeElement;modal.hidden=false;btnAbrir.setAttribute("aria-expanded","true");btnTodo.focus()}
   function cerrar(){detenerVoz();modal.hidden=true;btnAbrir.setAttribute("aria-expanded","false");if(ultimoFoco&&ultimoFoco.focus)ultimoFoco.focus()}
   btnAbrir.addEventListener("click",abrir);
   btnCerrar.addEventListener("click",cerrar);
+  miniAyuda.addEventListener("click",()=>{detenerVoz();abrir()});
   modal.addEventListener("click",e=>{if(e.target===modal)cerrar()});
   document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!modal.hidden)cerrar();if(e.altKey&&(e.key==="h"||e.key==="H")){e.preventDefault();modal.hidden?abrir():cerrar()}});
-  btnTodo.addEventListener("click",()=>{const txt="Manual de ayuda e instructivo de voz de Matriz, Cronograma y Presupuesto. "+document.getElementById("ayudaManualTexto").innerText;hablar(txt,"instructivo completo")});
-  btnPant.addEventListener("click",()=>{const act=document.querySelector("main>section.activa, main>section:not([hidden])")||document.querySelector("main");const txt=act?act.innerText.slice(0,3500):"No hay sección visible.";hablar(txt,"ficha o sección actual")});
-  btnPausa.addEventListener("click",()=>{if(!soporta)return;if(window.speechSynthesis.paused){window.speechSynthesis.resume();btnPausa.textContent="⏸ Pausar";anunciar("Lectura reanudada.")}else if(window.speechSynthesis.speaking){window.speechSynthesis.pause();btnPausa.textContent="▶ Reanudar";anunciar("Lectura en pausa.")}});
+  btnTodo.addEventListener("click",()=>{
+    const items=extraerBloques(document.getElementById("ayudaManualTexto"));
+    iniciarCola(items,false);
+  });
+  btnPant.addEventListener("click",()=>{
+    const raiz=document.querySelector("main>section.activa")||document.querySelector("main");
+    const items=extraerBloques(raiz);
+    iniciarCola(items,true);
+  });
+  function togglePausa(){
+    if(!soporta)return;
+    if(window.speechSynthesis.paused){window.speechSynthesis.resume();btnPausa.textContent="⏸ Pausar";miniPausa.textContent="⏸ Pausar";anunciar("Lectura reanudada.")}
+    else if(window.speechSynthesis.speaking){window.speechSynthesis.pause();btnPausa.textContent="▶ Reanudar";miniPausa.textContent="▶ Reanudar";anunciar("Lectura en pausa.")}
+  }
+  btnPausa.addEventListener("click",togglePausa);miniPausa.addEventListener("click",togglePausa);
   btnStop.addEventListener("click",()=>{detenerVoz();anunciar("Lectura detenida.")});
+  miniStop.addEventListener("click",()=>{detenerVoz();anunciar("Lectura detenida.")});
 })();
 </script>
 <script src="identidad/barra.js" defer></script></body>
