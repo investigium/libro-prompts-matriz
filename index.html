@@ -424,7 +424,7 @@ nav.top ul li.ap:nth-child(9){margin-left:10px;padding-left:10px;border-left:1px
 nav.top ul li.ap a{color:#5d6572;font-weight:500}
 nav.toc{top:110px!important}
 section[id]{scroll-margin-top:110px}
-@media (max-width:760px){section[id]{scroll-margin-top:70px}nav.top ul{display:none}nav.top .brand{font-size:.95rem}nav.top .idioma-nota{flex-basis:100%;text-align:left}nav.toc{top:20px!important}}
+@media (max-width:900px){section[id]{scroll-margin-top:70px}nav.top ul{display:none}nav.top .brand{font-size:.95rem}nav.top .idioma-nota{flex-basis:100%;text-align:left}nav.toc{top:20px!important}}
 #mapaLienzo .fl-carril{fill:#f6f8fa}
 @media (min-width:761px){.mapa-cuerpo{position:relative;grid-template-columns:1fr!important}.mapa-panel{position:absolute;right:14px;top:14px;width:310px;max-height:calc(100% - 28px)!important;background:#fff;border:1px solid #dde3ea!important;border-radius:14px;box-shadow:0 10px 30px rgba(20,32,43,.14)}.mapa-panel.mini{display:none}.mapa-panel.izq{right:auto;left:14px}}
 #mapaLienzo .m-nodo text,#mapaLienzo .fl-fase,#mapaLienzo .fl-fase-t{text-anchor:start}
@@ -515,7 +515,7 @@ html body footer .cc{display:flex;gap:18px;align-items:center;border:1px solid r
 html body footer .cc p{margin:0}
 @media (max-width:640px){html body footer .cc{flex-direction:column;align-items:flex-start}}
 /* Patrón: lista numerada + ventana viva */
-.pv{border:1px solid var(--pv-line);border-radius:16px;background:var(--pv-panel);overflow:hidden;margin-top:18px}
+.pv{border:1px solid var(--pv-line);border-radius:16px;background:var(--pv-panel);overflow:clip;margin-top:18px}
 .pv-top{padding:12px 16px;border-bottom:1px solid var(--pv-line);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 .pv-pills{display:inline-flex;gap:4px;background:#fff;border:1px solid var(--pv-line);border-radius:999px;padding:4px;max-width:100%;overflow-x:auto}
 .pv-pills button{font:inherit;border:0;background:none;border-radius:999px;padding:8px 16px;font-weight:600;color:var(--pv-text);cursor:pointer;white-space:nowrap;min-height:40px}
