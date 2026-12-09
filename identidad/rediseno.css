@@ -241,3 +241,10 @@ html.ec-rediseno input[type=checkbox]{width:22px;height:22px;flex:none;accent-co
  html.ec-rediseno .ec-lab-banda .ec-lab-nombre{font-size:1.1rem!important;white-space:normal!important}
  html.ec-rediseno .ec-lab-banda .ec-contador-top{padding:4px 12px!important;gap:14px!important}
 }
+
+/* Barra superior en celular y tableta: se oculta al bajar y vuelve al subir (clase puesta por barra.js) */
+@media (max-width:900px){
+ html.ec-rediseno body nav.top{transition:transform .22s ease}
+ html.ec-rediseno body nav.top.ec-oculta{transform:translateY(-101%)}
+}
+@media (max-width:900px) and (prefers-reduced-motion:reduce){html.ec-rediseno body nav.top{transition:none}}
